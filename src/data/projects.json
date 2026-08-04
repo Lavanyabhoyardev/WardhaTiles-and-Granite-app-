@@ -1,0 +1,95 @@
+[
+  {
+    "id": "p1",
+    "contractorId": "c1",
+    "contractorName": "Wardha Royal Granite & Tile Crafts",
+    "title": "Luxury Villa Italian Marble & Granite Countertop",
+    "description": "Full floor installation of Botticino Italian marble with zero-joint diamond crystallization polish. Custom L-shaped double-moulded Black Galaxy granite kitchen island.",
+    "category": "cat-granite",
+    "mainImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "areaSqFt": 2850,
+    "location": "Bachelor Road, Wardha",
+    "completionDate": "July 2026",
+    "clientType": "Residential",
+    "materialsUsed": ["Botticino Marble", "Black Galaxy Granite", "Laticrete 315 Epoxy Adhesive"],
+    "estimatedCost": 380000
+  },
+  {
+    "id": "p2",
+    "contractorId": "c2",
+    "contractorName": "Vidarbha Stoneworks & Epoxy Solutions",
+    "title": "Hospital Medical Center Anti-Bacterial Epoxy Tile Grouting",
+    "description": "24,000 sq.ft. heavy duty vitrified floor tile installation with seamless sanitary anti-bacterial gold sparkle epoxy grouting across 3 hospital wings.",
+    "category": "cat-epoxy",
+    "mainImage": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80"
+    ],
+    "areaSqFt": 14000,
+    "location": "Sevagram Road, Wardha",
+    "completionDate": "May 2026",
+    "clientType": "Commercial",
+    "materialsUsed": ["Kajaria 800x1600mm Vitrified Tiles", "Pidilite Spectralock Epoxy"],
+    "estimatedCost": 850000
+  },
+  {
+    "id": "p3",
+    "contractorId": "c3",
+    "contractorName": "Kalmegh Marble Polishers & Stonemasons",
+    "title": "Heritage Bungalow Mirror Finish Marble Restoration",
+    "description": "Complete 7-step diamond pad grinding, lippage removal, and nano-seal mirror crystallization polish for a 45-year-old Makrana marble estate.",
+    "category": "cat-marble",
+    "mainImage": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80"
+    ],
+    "areaSqFt": 3600,
+    "location": "Station Road, Hinganghat",
+    "completionDate": "June 2026",
+    "clientType": "Residential",
+    "materialsUsed": ["Klindex Diamond Pads", "Tenax Marble Crystallizer Wax"],
+    "estimatedCost": 220000
+  },
+  {
+    "id": "p4",
+    "contractorId": "c4",
+    "contractorName": "Om Shiva Tile & Elevation Works",
+    "title": "Modern Facade Natural Slate Stone Cladding",
+    "description": "Architectural exterior elevation featuring vertical 3D ledger stone cladding with water-repellent siloxane clear coat protection.",
+    "category": "cat-stone-cladding",
+    "mainImage": "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80"
+    ],
+    "areaSqFt": 1850,
+    "location": "Civil Lines, Wardha",
+    "completionDate": "April 2026",
+    "clientType": "Residential",
+    "materialsUsed": ["Natural Slate Ledger Stone", "MYK Laticrete Stone Adhesive"],
+    "estimatedCost": 195000
+  },
+  {
+    "id": "p5",
+    "contractorId": "c5",
+    "contractorName": "Apex Tile Masters & Waterproofing",
+    "title": "Terrace Ceramic Tile Waterproofing & Slope Correction",
+    "description": "4-layer polyurethane liquid membrane application followed by thermal-reflecting white ceramic roof tile laying with slope drainage.",
+    "category": "cat-waterproofing",
+    "mainImage": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+    ],
+    "areaSqFt": 2200,
+    "location": "Wardha-Deoli Highway",
+    "completionDate": "March 2026",
+    "clientType": "Commercial",
+    "materialsUsed": ["Dr. Fixit Fastflex PU", "Orientbell Solar Reflective Tiles"],
+    "estimatedCost": 165000
+  }
+]

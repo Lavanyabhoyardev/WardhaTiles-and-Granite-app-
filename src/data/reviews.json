@@ -1,0 +1,42 @@
+[
+  {
+    "id": "r1",
+    "contractorId": "c1",
+    "customerName": "Sanjay Meghrajani",
+    "rating": 5,
+    "date": "July 2026",
+    "comment": "Rajesh ji and his team did an outstanding job laying Black Galaxy granite in my hall and kitchen. Zero lippage, super sharp miter cuts, and spotless epoxy joint filling!",
+    "projectType": "Granite Flooring & Kitchen",
+    "verifiedCustomer": true
+  },
+  {
+    "id": "r2",
+    "contractorId": "c1",
+    "customerName": "Priyanka Kothari",
+    "rating": 5,
+    "date": "June 2026",
+    "comment": "Very punctual, clean workmanship and professional rate quotation. The WTGCA verification gave us huge confidence.",
+    "projectType": "Italian Marble Flooring",
+    "verifiedCustomer": true
+  },
+  {
+    "id": "r3",
+    "contractorId": "c2",
+    "customerName": "Nikhil Gawande",
+    "rating": 5,
+    "date": "May 2026",
+    "comment": "Sunil Dhote handled our clinic tile work seamlessly. The epoxy grouting was done with high quality precision.",
+    "projectType": "Commercial Tile & Epoxy",
+    "verifiedCustomer": true
+  },
+  {
+    "id": "r4",
+    "contractorId": "c3",
+    "customerName": "Dr. Smita Rathi",
+    "rating": 4.8,
+    "date": "April 2026",
+    "comment": "Kalmegh brothers restored our 30-year-old marble floor to brand new mirror polish status. Highly recommended in Hinganghat!",
+    "projectType": "Marble Restoration Polish",
+    "verifiedCustomer": true
+  }
+]

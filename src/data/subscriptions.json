@@ -1,0 +1,47 @@
+[
+  {
+    "id": "plan-bronze",
+    "name": "Standard WTGCA Member",
+    "tier": "Bronze",
+    "pricePerYear": 0,
+    "features": [
+      "Official WTGCA Directory Listing",
+      "Basic Business Profile",
+      "Up to 5 Portfolio Project Uploads",
+      "Direct Customer Phone Calls",
+      "Standard Verification Badge"
+    ],
+    "isPopular": false
+  },
+  {
+    "id": "plan-silver",
+    "name": "Verified Silver Pro",
+    "tier": "Silver",
+    "pricePerYear": 1499,
+    "features": [
+      "Top Priority Directory Placement",
+      "Official Silver Verified Association Seal",
+      "Unlimited Portfolio & Video Gallery",
+      "Direct Customer Instant Quote Leads",
+      "WTGCA Digital QR Membership Card (HD Download)",
+      "Dedicated Whatsapp Inquiry Alert System"
+    ],
+    "isPopular": true
+  },
+  {
+    "id": "plan-gold",
+    "name": "Gold Master Contractor",
+    "tier": "Gold",
+    "pricePerYear": 2999,
+    "features": [
+      "Featured #1 Homepage Banner Placement",
+      "Gold Master Contractor Official Association Badge",
+      "Exclusive Commercial Project Bidding Portal",
+      "WTGCA Official Physical Smart NFC ID Card",
+      "0% Commission Lead Guarantee",
+      "Priority Legal & Trade Dispute Assistance",
+      "Annual Wardha Contractor Summit VIP Passes"
+    ],
+    "isPopular": false
+  }
+]

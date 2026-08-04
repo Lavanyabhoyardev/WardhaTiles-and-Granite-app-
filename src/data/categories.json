@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cat-granite",
+    "name": "Granite Flooring & Countertops",
+    "slug": "granite-flooring",
+    "iconName": "Layers",
+    "description": "Premium Black Galaxy, Rajasthan Red, and Tan Brown granite cutting, edge moulding & installation.",
+    "avgPriceRange": "₹80 - ₹220 / sq.ft.",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "cat-vitrified",
+    "name": "Vitrified & Ceramic Wall Tiles",
+    "slug": "vitrified-tiles",
+    "iconName": "Grid",
+    "description": "Large format 800x1600mm vitrified tiles, anti-skid bathroom tiles, and designer accent wall elevation.",
+    "avgPriceRange": "₹45 - ₹120 / sq.ft.",
+    "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "cat-marble",
+    "name": "Italian Marble & Diamond Polishing",
+    "slug": "marble-polishing",
+    "iconName": "Sparkles",
+    "description": "High-gloss mirror finish Italian marble laying, chemical seal polishing, and crystallization polish.",
+    "avgPriceRange": "₹110 - ₹350 / sq.ft.",
+    "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "cat-epoxy",
+    "name": "Epoxy & Resin Tile Grouting",
+    "slug": "epoxy-grouting",
+    "iconName": "Shield",
+    "description": "Stain-proof, waterproof dual-component epoxy joint filling with metallic & sparkle finishes.",
+    "avgPriceRange": "₹35 - ₹75 / sq.ft.",
+    "image": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "cat-waterproofing",
+    "name": "Terrace & Bathroom Waterproofing",
+    "slug": "waterproofing",
+    "iconName": "Droplets",
+    "description": "Specialized polyurethane ceramic coat, slope fixing, and sub-slab waterproofing for wet zones.",
+    "avgPriceRange": "₹50 - ₹110 / sq.ft.",
+    "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "cat-stone-cladding",
+    "name": "Exterior Pavers & Stone Cladding",
+    "slug": "exterior-cladding",
+    "iconName": "Box",
+    "description": "Natural slate stone wall cladding, interlock paver block laying, and outdoor stone texture work.",
+    "avgPriceRange": "₹90 - ₹260 / sq.ft.",
+    "image": "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80"
+  }
+]

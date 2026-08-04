@@ -1,0 +1,62 @@
+[
+  {
+    "id": "lead-101",
+    "contractorId": "c1",
+    "customerName": "Amit Sharma",
+    "customerPhone": "+91 98223 99102",
+    "customerEmail": "amit.sharma@gmail.com",
+    "projectCategory": "Granite Flooring & Countertops",
+    "areaSqFt": 1800,
+    "budget": 220000,
+    "location": "Civil Lines, Wardha",
+    "status": "pending",
+    "date": "2026-08-02",
+    "message": "Looking for high quality Black Galaxy granite for my 3BHK living room and modular kitchen double moulding."
+  },
+  {
+    "id": "lead-102",
+    "contractorId": "c1",
+    "customerName": "Pooja Patil",
+    "customerPhone": "+91 94231 44520",
+    "customerEmail": "pooja.patil@yahoo.in",
+    "projectCategory": "Vitrified & Ceramic Wall Tiles",
+    "areaSqFt": 950,
+    "budget": 85000,
+    "location": "Bachelor Road, Wardha",
+    "status": "quoted",
+    "date": "2026-08-01",
+    "message": "Need 600x1200mm vitrified tile fitting for 2 bathrooms and balcony with epoxy grouting.",
+    "quotedAmount": 78000,
+    "contractorNotes": "Provided discount on epoxy grouting labor charges. Customer promised site visit on Saturday."
+  },
+  {
+    "id": "lead-103",
+    "contractorId": "c1",
+    "customerName": "Dr. Vikas Deshmukh",
+    "customerPhone": "+91 98900 12890",
+    "customerEmail": "drvikas@healthwardha.org",
+    "projectCategory": "Italian Marble & Diamond Polishing",
+    "areaSqFt": 3200,
+    "budget": 450000,
+    "location": "Sevagram Road, Wardha",
+    "status": "accepted",
+    "date": "2026-07-28",
+    "message": "New clinic lobby marble flooring diamond polish and lippage leveling.",
+    "quotedAmount": 410000,
+    "contractorNotes": "Advance 30% received. Work commencing on August 10th."
+  },
+  {
+    "id": "lead-104",
+    "contractorId": "c1",
+    "customerName": "Rohan Agrawal",
+    "customerPhone": "+91 91580 77210",
+    "customerEmail": "rohan.agrawal@construction.com",
+    "projectCategory": "Exterior Pavers & Stone Cladding",
+    "areaSqFt": 1200,
+    "budget": 140000,
+    "location": "Nagpur Road, Wardha",
+    "status": "pending",
+    "date": "2026-08-03",
+    "message": "Requring natural sandstone wall cladding for bungalow main entrance gate pillar elevation."
+  }
+]
