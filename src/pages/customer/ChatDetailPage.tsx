@@ -12,11 +12,14 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
+import { getTranslation } from '../../utils/appTranslations';
+import { ChatMessage } from '../../types';
 
 export const ChatDetailPage: React.FC = () => {
   const { contractorId } = useParams<{ contractorId: string }>();
   const navigate = useNavigate();
-  const { contractors, conversations, messages, sendMessage, showToast } = useRole();
+  const { contractors, conversations, messages, sendMessage, showToast, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
 
   const contractor = contractors.find((c) => c.id === contractorId) || contractors[0];
   const conv = conversations.find((c) => c.contractorId === contractor.id);
@@ -30,6 +33,14 @@ export const ChatDetailPage: React.FC = () => {
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [currentMessages]);
+
+  const getLocalizedMsgText = (msg: ChatMessage) => {
+    if (msg.id === 'm1') return t.dummyCustomerMsg1;
+    if (msg.id === 'm2') return t.dummyContractorMsg1;
+    if (msg.id === 'm3') return t.dummyContractorMsg2;
+    if (msg.id === 'm4') return t.dummyContractorMsg3;
+    return msg.text;
+  };
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,7 +73,7 @@ export const ChatDetailPage: React.FC = () => {
             <h3 className="text-xs font-bold text-slate-900 truncate">{contractor.name}</h3>
             <p className="text-[9px] text-emerald-600 font-bold flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Online • {contractor.businessName}
+              {t.online} • {contractor.businessName}
             </p>
           </div>
         </div>
@@ -85,6 +96,7 @@ export const ChatDetailPage: React.FC = () => {
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {currentMessages.map((msg) => {
           const isUser = msg.senderId === 'user';
+          const msgText = getLocalizedMsgText(msg);
           return (
             <div key={msg.id} className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
               <div
@@ -95,7 +107,7 @@ export const ChatDetailPage: React.FC = () => {
                 }`}
               >
                 {/* Text Content */}
-                {msg.text && <p className="leading-relaxed font-medium">{msg.text}</p>}
+                {msgText && <p className="leading-relaxed font-medium">{msgText}</p>}
 
                 {/* Attachment Image */}
                 {msg.type === 'image' && msg.attachmentUrl && (
@@ -110,7 +122,7 @@ export const ChatDetailPage: React.FC = () => {
                     <div className="flex items-center justify-between text-[10px] font-black text-amber-900 uppercase">
                       <span className="flex items-center gap-1">
                         <FileText className="w-3.5 h-3.5 text-amber-600" />
-                        Official Quotation PDF
+                        {t.pdfQuote}
                       </span>
                       <span>{msg.quoteData.areaSqFt} Sq.Ft</span>
                     </div>
@@ -144,7 +156,7 @@ export const ChatDetailPage: React.FC = () => {
 
         <input
           type="text"
-          placeholder="Type a message or price inquiry..."
+          placeholder={t.writeMessage}
           value={inputMsg}
           onChange={(e) => setInputMsg(e.target.value)}
           className="flex-1 px-3 py-2 bg-slate-100 rounded-xl text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"

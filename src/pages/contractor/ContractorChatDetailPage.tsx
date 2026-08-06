@@ -20,11 +20,13 @@ import { useRole } from '../../context/RoleContext';
 import { ProjectTimelineStage, ChatMessage } from '../../types';
 import { DigitalAgreementModal } from '../../components/common/DigitalAgreementModal';
 import { WarrantyGeneratorModal } from '../../components/common/WarrantyGeneratorModal';
+import { getTranslation } from '../../utils/appTranslations';
 
 export const ContractorChatDetailPage: React.FC = () => {
   const { chatId } = useParams<{ chatId: string }>();
   const navigate = useNavigate();
-  const { conversations, messages, sendMessage, updateTimelineStage, showToast, activeContractorId } = useRole();
+  const { conversations, messages, sendMessage, updateTimelineStage, showToast, activeContractorId, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
 
   const conv = conversations.find((c) => c.id === chatId || c.contractorId === activeContractorId) || conversations[0];
   const currentMessages = messages.filter((m) => m.conversationId === conv.id);
@@ -58,14 +60,35 @@ export const ContractorChatDetailPage: React.FC = () => {
     'Warranty Issued',
   ];
 
+  const getStageTranslation = (stageName: string) => {
+    switch (stageName) {
+      case 'New Request': return t.stageNewRequest;
+      case 'Quotation Sent': return t.stageQuotationSent;
+      case 'Accepted': return t.stageAccepted;
+      case 'Work Started': return t.stageWorkStarted;
+      case 'Ongoing': return t.stageOngoing;
+      case 'Completed': return t.stageCompleted;
+      case 'Warranty Issued': return t.stageWarrantyIssued;
+      default: return stageName;
+    }
+  };
+
   const quickReplies = [
-    'Thank you.',
-    'Please share measurements.',
-    'Can you upload more photos?',
-    'I will visit tomorrow.',
-    'Quotation sent.',
-    'Work can start this weekend.',
+    t.quickThankYou,
+    t.quickShareMeasurements,
+    t.quickPleaseSharePhotos,
+    t.quickVisitTomorrow,
+    t.quickQuotationSent,
+    t.quickWorkStartWeekend,
   ];
+
+  const getLocalizedMsgText = (msg: ChatMessage) => {
+    if (msg.id === 'm1') return t.dummyCustomerMsg1;
+    if (msg.id === 'm2') return t.dummyContractorMsg1;
+    if (msg.id === 'm3') return t.dummyContractorMsg2;
+    if (msg.id === 'm4') return t.dummyContractorMsg3;
+    return msg.text;
+  };
 
   const handleSendText = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -101,7 +124,7 @@ export const ContractorChatDetailPage: React.FC = () => {
 
     updateTimelineStage(conv.id, 'Quotation Sent');
     setShowQuoteSheet(false);
-    showToast('Quotation sent to customer!');
+    showToast(t.quickQuotationSent);
   };
 
   const handleSendAgreement = () => {
@@ -111,7 +134,7 @@ export const ContractorChatDetailPage: React.FC = () => {
       'agreement'
     );
     updateTimelineStage(conv.id, 'Accepted');
-    showToast('Agreement draft sent to customer!');
+    showToast(t.sysAgreementSigned);
   };
 
   return (
@@ -131,7 +154,7 @@ export const ContractorChatDetailPage: React.FC = () => {
             <h3 className="text-xs font-black text-white truncate">{conv.customerName}</h3>
             <p className="text-[9px] text-emerald-400 font-bold flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Online • Customer
+              {t.online} • Customer
             </p>
           </div>
         </div>
@@ -150,7 +173,7 @@ export const ContractorChatDetailPage: React.FC = () => {
           <div className="flex items-center justify-between text-[10px] font-black text-blue-700 uppercase tracking-wider">
             <span className="flex items-center gap-1">
               <FileText className="w-3.5 h-3.5 text-blue-600" />
-              Customer Requirement Summary
+              {t.customerRequirementSummary}
             </span>
             <span className="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-black text-[9px]">
               {conv.requirementData.areaSqFt} Sq.Ft
@@ -168,14 +191,14 @@ export const ContractorChatDetailPage: React.FC = () => {
                 onClick={() => setShowRequirementModal(true)}
                 className="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] font-bold rounded-xl border border-slate-200"
               >
-                View
+                {t.view}
               </button>
               <button
                 onClick={() => setShowQuoteSheet(true)}
                 className="px-2.5 py-1 bg-blue-600 text-white text-[10px] font-bold rounded-xl shadow-sm flex items-center gap-1"
               >
                 <Calculator className="w-3 h-3 text-amber-300" />
-                Send Quote
+                {t.sendQuote}
               </button>
             </div>
           </div>
@@ -184,7 +207,7 @@ export const ContractorChatDetailPage: React.FC = () => {
 
       {/* 3. PROJECT TIMELINE TRACKER BAR */}
       <div className="bg-slate-800 text-slate-200 px-3 py-1.5 border-b border-slate-700 flex items-center gap-2 overflow-x-auto scrollbar-none shrink-0 text-[9px] font-bold">
-        <span className="text-amber-400 shrink-0 font-extrabold">STAGE:</span>
+        <span className="text-amber-400 shrink-0 font-extrabold">{t.stage}:</span>
         {timelineStages.map((stage) => {
           const isActive = conv.timelineStage === stage;
           return (
@@ -195,7 +218,7 @@ export const ContractorChatDetailPage: React.FC = () => {
                 isActive ? 'bg-amber-400 text-slate-950 font-black shadow-sm' : 'bg-slate-700 text-slate-300'
               }`}
             >
-              {stage}
+              {getStageTranslation(stage)}
             </button>
           );
         })}
@@ -205,6 +228,7 @@ export const ContractorChatDetailPage: React.FC = () => {
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {currentMessages.map((msg) => {
           const isContractor = msg.senderId === conv.contractorId;
+          const msgText = getLocalizedMsgText(msg);
           return (
             <div key={msg.id} className={`flex ${isContractor ? 'justify-end' : 'justify-start'}`}>
               <div
@@ -215,7 +239,7 @@ export const ContractorChatDetailPage: React.FC = () => {
                 }`}
               >
                 {/* Text Content */}
-                {msg.text && <p className="leading-relaxed font-medium">{msg.text}</p>}
+                {msgText && <p className="leading-relaxed font-medium">{msgText}</p>}
 
                 {/* Attachment Image */}
                 {msg.type === 'image' && msg.attachmentUrl && (
@@ -228,7 +252,7 @@ export const ContractorChatDetailPage: React.FC = () => {
                 {msg.type === 'quote' && msg.quoteData && (
                   <div className="p-3 bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 rounded-xl space-y-2 shadow-md">
                     <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider">
-                      <span>WTGCA Rate Quotation</span>
+                      <span>{t.wtgcaRateQuotation}</span>
                       <span className="bg-slate-950 text-amber-400 px-2 py-0.5 rounded text-[9px]">
                         {msg.quoteData.areaSqFt} Sq.Ft
                       </span>
@@ -236,15 +260,15 @@ export const ContractorChatDetailPage: React.FC = () => {
 
                     <div className="space-y-0.5">
                       <div className="flex justify-between text-[11px] font-semibold">
-                        <span>Material Cost:</span>
+                        <span>{t.materialCostLabel.replace(' (₹)', '')}:</span>
                         <span>₹{msg.quoteData.materialCost?.toLocaleString('en-IN') || '98,000'}</span>
                       </div>
                       <div className="flex justify-between text-[11px] font-semibold">
-                        <span>Labour & Fitting:</span>
+                        <span>{t.labourCostLabel.replace(' (₹)', '')}:</span>
                         <span>₹{msg.quoteData.labourCost?.toLocaleString('en-IN') || '49,000'}</span>
                       </div>
                       <div className="flex justify-between text-xs font-black pt-1 border-t border-slate-950/20">
-                        <span>Total Estimated Amount:</span>
+                        <span>{t.totalEstimatedQuote}:</span>
                         <span className="text-sm">₹{msg.quoteData.amount.toLocaleString('en-IN')}</span>
                       </div>
                     </div>
@@ -259,14 +283,14 @@ export const ContractorChatDetailPage: React.FC = () => {
                         className="py-1.5 bg-slate-950 text-white text-[10px] font-bold rounded-lg flex items-center justify-center gap-1"
                       >
                         <Download className="w-3 h-3 text-amber-400" />
-                        PDF Quote
+                        {t.pdfQuote}
                       </button>
                       <button
                         onClick={handleSendAgreement}
                         className="py-1.5 bg-white text-slate-950 text-[10px] font-bold rounded-lg flex items-center justify-center gap-1 shadow-sm"
                       >
                         <FileCheck className="w-3 h-3 text-blue-600" />
-                        Send Agreement
+                        {t.sendAgreement}
                       </button>
                     </div>
                   </div>
@@ -304,7 +328,7 @@ export const ContractorChatDetailPage: React.FC = () => {
           type="button"
           onClick={() => setShowQuoteSheet(true)}
           className="p-2 bg-amber-100 text-amber-900 rounded-xl font-bold text-xs flex items-center gap-1 shrink-0"
-          title="Create Rate Quote"
+          title={t.sendQuote}
         >
           <Calculator className="w-4 h-4 text-amber-600" />
         </button>
@@ -313,7 +337,7 @@ export const ContractorChatDetailPage: React.FC = () => {
           type="button"
           onClick={() => setShowAgreementModal(true)}
           className="p-2 bg-blue-100 text-blue-900 rounded-xl font-bold text-xs flex items-center gap-1 shrink-0"
-          title="Open Agreement Contract"
+          title={t.agreement}
         >
           <FileCheck className="w-4 h-4 text-blue-600" />
         </button>
@@ -322,14 +346,14 @@ export const ContractorChatDetailPage: React.FC = () => {
           type="button"
           onClick={() => setShowWarrantyModal(true)}
           className="p-2 bg-emerald-100 text-emerald-900 rounded-xl font-bold text-xs flex items-center gap-1 shrink-0"
-          title="Issue Warranty Card"
+          title={t.warranty}
         >
           <Sparkles className="w-4 h-4 text-emerald-600" />
         </button>
 
         <input
           type="text"
-          placeholder="Type message..."
+          placeholder={t.writeMessage}
           value={inputMsg}
           onChange={(e) => setInputMsg(e.target.value)}
           className="flex-1 px-3 py-2 bg-slate-100 rounded-xl text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -349,8 +373,8 @@ export const ContractorChatDetailPage: React.FC = () => {
           <div className="bg-white rounded-t-3xl w-full max-w-sm p-4 space-y-3 text-slate-900 shadow-2xl animate-in slide-in-from-bottom">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <div>
-                <h3 className="text-sm font-black text-slate-900">Send Itemized Rate Quotation</h3>
-                <p className="text-[10px] text-slate-500">Official WTGCA Contractor Quote Builder</p>
+                <h3 className="text-sm font-black text-slate-900">{t.sendItemizedQuote}</h3>
+                <p className="text-[10px] text-slate-500">{t.officialWtgcaQuoteBuilder}</p>
               </div>
               <button onClick={() => setShowQuoteSheet(false)} className="p-1 rounded-full bg-slate-100">
                 <X className="w-4 h-4 text-slate-600" />
@@ -360,7 +384,7 @@ export const ContractorChatDetailPage: React.FC = () => {
             <form onSubmit={handleSendQuotation} className="space-y-3 text-xs font-semibold">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Material Cost (₹)</label>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">{t.materialCostLabel}</label>
                   <input
                     type="number"
                     value={materialCost}
@@ -370,7 +394,7 @@ export const ContractorChatDetailPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Labour & Fitting (₹)</label>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">{t.labourCostLabel}</label>
                   <input
                     type="number"
                     value={labourCost}
@@ -382,7 +406,7 @@ export const ContractorChatDetailPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Est. Duration (Days)</label>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">{t.estDurationDays}</label>
                   <input
                     type="number"
                     value={durationDays}
@@ -392,7 +416,7 @@ export const ContractorChatDetailPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Quote Validity (Days)</label>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">{t.quoteValidityDays}</label>
                   <input
                     type="number"
                     value={validityDays}
@@ -403,7 +427,7 @@ export const ContractorChatDetailPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">Scope & Material Notes</label>
+                <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">{t.scopeNotes}</label>
                 <textarea
                   value={quoteNotes}
                   onChange={(e) => setQuoteNotes(e.target.value)}
@@ -413,7 +437,7 @@ export const ContractorChatDetailPage: React.FC = () => {
               </div>
 
               <div className="p-2.5 bg-blue-50 rounded-xl border border-blue-200 flex justify-between items-center text-xs font-black">
-                <span>Total Estimated Quote:</span>
+                <span>{t.totalEstimatedQuote}:</span>
                 <span className="text-sm text-blue-700">₹{(materialCost + labourCost).toLocaleString('en-IN')}</span>
               </div>
 
@@ -421,7 +445,7 @@ export const ContractorChatDetailPage: React.FC = () => {
                 type="submit"
                 className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-2xl shadow-md text-xs"
               >
-                Send Official Quotation Card
+                {t.sendOfficialQuoteCard}
               </button>
             </form>
           </div>

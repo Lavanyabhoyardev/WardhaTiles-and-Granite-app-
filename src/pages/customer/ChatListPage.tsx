@@ -1,23 +1,25 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MessageSquare, Search, ShieldCheck, CheckCheck } from 'lucide-react';
+import { MessageSquare, Search, ShieldCheck } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
+import { getTranslation } from '../../utils/appTranslations';
 
 export const ChatListPage: React.FC = () => {
   const navigate = useNavigate();
-  const { conversations } = useRole();
+  const { conversations, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
 
   return (
     <div className="space-y-3 pb-6 font-['Inter',sans-serif]">
       {/* Top Header */}
       <div className="flex items-center justify-between pt-1">
         <div>
-          <h1 className="text-xl font-black text-slate-900 tracking-tight">Direct Messages</h1>
-          <p className="text-xs text-slate-500 font-medium">Chat directly with WTGCA verified contractors</p>
+          <h1 className="text-xl font-black text-slate-900 tracking-tight">{t.customerConversations}</h1>
+          <p className="text-xs text-slate-500 font-medium">{t.chatsSub}</p>
         </div>
         <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2.5 py-1 rounded-full border border-emerald-300 flex items-center gap-1">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          Dispute Protected
+          {t.disputeProtected}
         </span>
       </div>
 
@@ -26,7 +28,7 @@ export const ChatListPage: React.FC = () => {
         <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
         <input
           type="text"
-          placeholder="Search chat conversations..."
+          placeholder={t.searchConversations}
           className="w-full pl-9 pr-3 py-2 rounded-2xl border border-slate-200 text-xs font-semibold bg-white focus:outline-none"
         />
       </div>
@@ -57,7 +59,9 @@ export const ChatListPage: React.FC = () => {
                 <h3 className="text-xs font-bold text-slate-900 truncate">{conv.contractorName}</h3>
                 <span className="text-[10px] text-slate-400 font-semibold shrink-0">{conv.lastMessageTime}</span>
               </div>
-              <p className="text-[11px] text-slate-500 truncate font-medium">{conv.lastMessage}</p>
+              <p className="text-[11px] text-slate-500 truncate font-medium">
+                {conv.id === 'conv_c1' ? t.dummyContractorMsg3 : conv.id === 'conv_c2' ? t.dummyContractorMsg4 : conv.id === 'conv_c3' ? t.dummyContractorMsg5 : conv.lastMessage}
+              </p>
             </div>
 
             {/* Unread Badge */}

@@ -114,6 +114,69 @@ export interface AppTranslationDict {
   noConversations: string;
   noConversationsSub: string;
   browseLeads: string;
+  online: string;
+  offline: string;
+  typing: string;
+  messages: string;
+  send: string;
+  camera: string;
+  gallery: string;
+  attachment: string;
+  requirement: string;
+  quotation: string;
+  agreement: string;
+  warranty: string;
+  today: string;
+  yesterday: string;
+  seen: string;
+  delivered: string;
+  read: string;
+  writeMessage: string;
+  searchConversations: string;
+  newMessage: string;
+  customerRequirementSummary: string;
+  disputeProtected: string;
+  stageNewRequest: string;
+  stageQuotationSent: string;
+  stageAccepted: string;
+  stageWorkStarted: string;
+  stageOngoing: string;
+  stageCompleted: string;
+  stageWarrantyIssued: string;
+  quickThankYou: string;
+  quickQuotationSent: string;
+  quickPleaseSharePhotos: string;
+  quickShareMeasurements: string;
+  quickVisitTomorrow: string;
+  quickWorkStartWeekend: string;
+  sysProjectStarted: string;
+  sysProjectCompleted: string;
+  sysAgreementSigned: string;
+  sysQuotationAccepted: string;
+  sysPaymentReceived: string;
+  sysWarrantyGenerated: string;
+  sendItemizedQuote: string;
+  officialWtgcaQuoteBuilder: string;
+  materialCostLabel: string;
+  labourCostLabel: string;
+  estDurationDays: string;
+  quoteValidityDays: string;
+  scopeNotes: string;
+  totalEstimatedQuote: string;
+  sendOfficialQuoteCard: string;
+  wtgcaRateQuotation: string;
+  pdfQuote: string;
+  sendAgreement: string;
+  view: string;
+  stage: string;
+  dummyCustomerMsg1: string;
+  dummyContractorMsg1: string;
+  dummyContractorMsg2: string;
+  dummyContractorMsg3: string;
+  dummyCustomerMsg2: string;
+  dummyContractorMsg4: string;
+  dummyCustomerMsg3: string;
+  dummyContractorMsg5: string;
 
   // ─── Notifications ───────────────────────────────────────────
   notificationsTitle: string;
@@ -240,6 +303,69 @@ export const translations: Record<AppLanguage, AppTranslationDict> = {
     noConversations: 'No customer conversations yet',
     noConversationsSub: 'Customer inquiries will appear here automatically when they request quotes.',
     browseLeads: 'Browse Leads',
+    online: 'Online',
+    offline: 'Offline',
+    typing: 'Typing...',
+    messages: 'Messages',
+    send: 'Send',
+    camera: 'Camera',
+    gallery: 'Gallery',
+    attachment: 'Attachment',
+    requirement: 'Requirement',
+    quotation: 'Quotation',
+    agreement: 'Agreement',
+    warranty: 'Warranty',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    seen: 'Seen',
+    delivered: 'Delivered',
+    read: 'Read',
+    writeMessage: 'Write a message...',
+    searchConversations: 'Search conversations...',
+    newMessage: 'New Message',
+    customerRequirementSummary: 'Customer Requirement Summary',
+    disputeProtected: 'Dispute Protected',
+    stageNewRequest: 'New Request',
+    stageQuotationSent: 'Quotation Sent',
+    stageAccepted: 'Accepted',
+    stageWorkStarted: 'Work Started',
+    stageOngoing: 'Ongoing',
+    stageCompleted: 'Completed',
+    stageWarrantyIssued: 'Warranty Issued',
+    quickThankYou: 'Thank You',
+    quickQuotationSent: 'Quotation Sent',
+    quickPleaseSharePhotos: 'Please Share Photos',
+    quickShareMeasurements: 'Please share measurements.',
+    quickVisitTomorrow: 'I will visit tomorrow.',
+    quickWorkStartWeekend: 'Work can start this weekend.',
+    sysProjectStarted: 'Project Started',
+    sysProjectCompleted: 'Project Completed',
+    sysAgreementSigned: 'Agreement Signed',
+    sysQuotationAccepted: 'Quotation Accepted',
+    sysPaymentReceived: 'Payment Received',
+    sysWarrantyGenerated: 'Warranty Generated',
+    sendItemizedQuote: 'Send Itemized Rate Quotation',
+    officialWtgcaQuoteBuilder: 'Official WTGCA Contractor Quote Builder',
+    materialCostLabel: 'Material Cost (₹)',
+    labourCostLabel: 'Labour & Fitting (₹)',
+    estDurationDays: 'Est. Duration (Days)',
+    quoteValidityDays: 'Quote Validity (Days)',
+    scopeNotes: 'Scope & Material Notes',
+    totalEstimatedQuote: 'Total Estimated Quote',
+    sendOfficialQuoteCard: 'Send Official Quotation Card',
+    wtgcaRateQuotation: 'WTGCA Rate Quotation',
+    pdfQuote: 'PDF Quote',
+    sendAgreement: 'Send Agreement',
+    view: 'View',
+    stage: 'STAGE',
+    dummyCustomerMsg1: 'Namaste Rajeshji, I need Italian marble polishing and 800 sq.ft vitrified flooring done for my 3BHK flat in Civil Lines.',
+    dummyContractorMsg1: 'Namaste Aditya! We are WTGCA Gold certified master masons. Here is a recent kitchen granite job we finished in Bachelor Road.',
+    dummyContractorMsg2: 'Here is the official WTGCA itemized quotation breakdown:',
+    dummyContractorMsg3: 'I have reviewed your 1200 sq.ft living room plan. Sending quote PDF now.',
+    dummyCustomerMsg2: 'Hello sir, when can you start the kitchen granite countertop work?',
+    dummyContractorMsg4: 'Yes sir, we can start the double moulding granite work this Saturday.',
+    dummyCustomerMsg3: 'Hello, I need anti-skid tiles for 2 bathrooms in Sevagram.',
+    dummyContractorMsg5: 'Site inspection scheduled for tomorrow 11:00 AM.',
 
     notificationsTitle: 'Notifications',
     notificationsSub: 'Leads, verification & review updates',
@@ -363,6 +489,69 @@ export const translations: Record<AppLanguage, AppTranslationDict> = {
     noConversations: 'अभी तक कोई ग्राहक बातचीत नहीं',
     noConversationsSub: 'ग्राहक पूछताछ यहाँ स्वचालित रूप से दिखाई देगी।',
     browseLeads: 'लीड्स देखें',
+    online: 'ऑनलाइन',
+    offline: 'ऑफलाइन',
+    typing: 'टाइप कर रहे हैं...',
+    messages: 'संदेश',
+    send: 'भेजें',
+    camera: 'कैमरा',
+    gallery: 'गैलरी',
+    attachment: 'अटैचमेंट',
+    requirement: 'आवश्यकता',
+    quotation: 'कोटेशन',
+    agreement: 'समझौता',
+    warranty: 'वारंटी',
+    today: 'आज',
+    yesterday: 'कल',
+    seen: 'देखा गया',
+    delivered: 'डिलीवर किया गया',
+    read: 'पढ़ा गया',
+    writeMessage: 'संदेश लिखें...',
+    searchConversations: 'बातचीत खोजें...',
+    newMessage: 'नया संदेश',
+    customerRequirementSummary: 'ग्राहक आवश्यकता सारांश',
+    disputeProtected: 'विवाद सुरक्षित',
+    stageNewRequest: 'नई आवश्यकता',
+    stageQuotationSent: 'कोटेशन भेजा गया',
+    stageAccepted: 'स्वीकृत',
+    stageWorkStarted: 'काम शुरू',
+    stageOngoing: 'प्रगति पर',
+    stageCompleted: 'पूरा हुआ',
+    stageWarrantyIssued: 'वारंटी जारी',
+    quickThankYou: 'धन्यवाद',
+    quickQuotationSent: 'कोटेशन भेज दिया गया',
+    quickPleaseSharePhotos: 'कृपया फोटो भेजें',
+    quickShareMeasurements: 'कृपया माप साझा करें',
+    quickVisitTomorrow: 'मैं कल आऊंगा',
+    quickWorkStartWeekend: 'काम इस सप्ताहांत शुरू हो सकता है',
+    sysProjectStarted: 'प्रोजेक्ट शुरू हुआ',
+    sysProjectCompleted: 'प्रोजेक्ट पूरा हुआ',
+    sysAgreementSigned: 'समझौते पर हस्ताक्षर किए गए',
+    sysQuotationAccepted: 'कोटेशन स्वीकृत',
+    sysPaymentReceived: 'भुगतान प्राप्त हुआ',
+    sysWarrantyGenerated: 'वारंटी जनरेट की गई',
+    sendItemizedQuote: 'विस्तृत दर कोटेशन भेजें',
+    officialWtgcaQuoteBuilder: 'आधिकारिक WTGCA ठेकेदार कोटेशन निर्माता',
+    materialCostLabel: 'सामग्री लागत (₹)',
+    labourCostLabel: 'मजदूरी और फिटिंग (₹)',
+    estDurationDays: 'अनुमानित अवधि (दिन)',
+    quoteValidityDays: 'कोटेशन वैधता (दिन)',
+    scopeNotes: 'विवरण और सामग्री नोट्स',
+    totalEstimatedQuote: 'कुल अनुमानित कोटेशन',
+    sendOfficialQuoteCard: 'आधिकारिक कोटेशन कार्ड भेजें',
+    wtgcaRateQuotation: 'WTGCA दर कोटेशन',
+    pdfQuote: 'पीडीएफ कोटेशन',
+    sendAgreement: 'समझौता भेजें',
+    view: 'देखें',
+    stage: 'चरण',
+    dummyCustomerMsg1: 'नमस्ते राजेशजी, मुझे सिविल लाइन्स में अपने 3BHK फ्लैट के लिए इटैलियन मार्बल पॉलिशिंग और 800 वर्ग फुट विट्रिफाइड फ्लोरिंग करवानी है।',
+    dummyContractorMsg1: 'नमस्ते आदित्य! हम WTGCA गोल्ड प्रमाणित मास्टर कारीगर हैं। यह बैचलर रोड में हमारा हाल ही में पूरा किया गया ग्रेनाइट काम है।',
+    dummyContractorMsg2: 'यहाँ आधिकारिक WTGCA दर कोटेशन का विवरण है:',
+    dummyContractorMsg3: 'मैंने आपके 1200 वर्ग फुट लिविंग रूम प्लान की समीक्षा कर ली है। कोटेशन पीडीएफ भेज रहा हूँ।',
+    dummyCustomerMsg2: 'नमस्ते सर, आप किचन ग्रेनाइट काउंटरटॉप का काम कब शुरू कर सकते हैं?',
+    dummyContractorMsg4: 'हाँ सर, हम इस शनिवार को डबल मोल्डिंग ग्रेनाइट का काम शुरू कर सकते हैं।',
+    dummyCustomerMsg3: 'नमस्ते, मुझे सेवाग्राम में 2 बाथरूम के लिए एंटी-स्किड टाइल्स चाहिए।',
+    dummyContractorMsg5: 'साइट निरीक्षण कल सुबह 11:00 बजे निर्धारित किया गया है।',
 
     notificationsTitle: 'सूचनाएं',
     notificationsSub: 'लीड्स, सत्यापन और समीक्षा अपडेट',
@@ -386,7 +575,7 @@ export const translations: Record<AppLanguage, AppTranslationDict> = {
   mr: {
     home: 'मुख्यपृष्ठ',
     leads: 'लीड्स',
-    chats: 'गप्पा',
+    chats: 'चॅट',
     portfolio: 'पोर्टफोलिओ',
     qrCard: 'क्यूआर कार्ड',
     profile: 'प्रोफाइल',
@@ -486,6 +675,69 @@ export const translations: Record<AppLanguage, AppTranslationDict> = {
     noConversations: 'अजून कोणताही ग्राहक संवाद नाही',
     noConversationsSub: 'ग्राहकांच्या चौकशी येथे आपोआप दिसतील.',
     browseLeads: 'लीड्स पहा',
+    online: 'ऑनलाइन',
+    offline: 'ऑफलाइन',
+    typing: 'टाइप करत आहे...',
+    messages: 'संदेश',
+    send: 'पाठवा',
+    camera: 'कॅमेरा',
+    gallery: 'गॅलरी',
+    attachment: 'अटॅचमेंट',
+    requirement: 'गरज',
+    quotation: 'कोटेशन',
+    agreement: 'करार',
+    warranty: 'वॉरंटी',
+    today: 'आज',
+    yesterday: 'काल',
+    seen: 'पाहिले',
+    delivered: 'वितरित',
+    read: 'वाचले',
+    writeMessage: 'संदेश लिहा...',
+    searchConversations: 'संवाद शोधा...',
+    newMessage: 'नवीन संदेश',
+    customerRequirementSummary: 'ग्राहक गरज सारांश',
+    disputeProtected: 'तंटा संरक्षित',
+    stageNewRequest: 'नवीन मागणी',
+    stageQuotationSent: 'कोटेशन पाठवले',
+    stageAccepted: 'स्वीकारले',
+    stageWorkStarted: 'काम सुरू झाले',
+    stageOngoing: 'प्रगतीपथावर',
+    stageCompleted: 'पूर्ण झाले',
+    stageWarrantyIssued: 'वॉरंटी दिली',
+    quickThankYou: 'धन्यवाद',
+    quickQuotationSent: 'कोटेशन पाठवले आहे',
+    quickPleaseSharePhotos: 'कृपया फोटो पाठवा',
+    quickShareMeasurements: 'कृपया मोजमाप पाठवा',
+    quickVisitTomorrow: 'मी उद्या भेट देईन',
+    quickWorkStartWeekend: 'काम या आठवड्यात सुरू होऊ शकते',
+    sysProjectStarted: 'प्रकल्प सुरू झाला',
+    sysProjectCompleted: 'प्रकल्प पूर्ण झाला',
+    sysAgreementSigned: 'करारावर स्वाक्षरी झाली',
+    sysQuotationAccepted: 'कोटेशन स्वीकारले',
+    sysPaymentReceived: 'रक्कम प्राप्त झाली',
+    sysWarrantyGenerated: 'वॉरंटी जनरेट केली',
+    sendItemizedQuote: 'तपशीलवार दर कोटेशन पाठवा',
+    officialWtgcaQuoteBuilder: 'अधिकृत WTGCA कंत्राटदार कोटेशन निर्माता',
+    materialCostLabel: 'साहित्य खर्च (₹)',
+    labourCostLabel: 'मजुरी आणि फिटिंग (₹)',
+    estDurationDays: 'अंदाजे कालावधी (दिवस)',
+    quoteValidityDays: 'कोटेशन वैधता (दिवस)',
+    scopeNotes: 'व्याप्ती आणि साहित्य नोंदी',
+    totalEstimatedQuote: 'एकूण अंदाज कोटेशन',
+    sendOfficialQuoteCard: 'अधिकृत कोटेशन कार्ड पाठवा',
+    wtgcaRateQuotation: 'WTGCA दर कोटेशन',
+    pdfQuote: 'पीडीएफ कोटेशन',
+    sendAgreement: 'करार पाठवा',
+    view: 'पहा',
+    stage: 'टप्पा',
+    dummyCustomerMsg1: 'नमस्कार राजेशजी, मला सिव्हिल लाइन्स मधील माझ्या 3BHK फ्लॅटसाठी इटालियन मार्बल पॉलिशिंग आणि 800 स्क्वेअर फूट व्हिट्रिफाइड फ्लोअरिंग करायचे आहे.',
+    dummyContractorMsg1: 'नमस्कार आदित्य! आम्ही WTGCA गोल्ड प्रमाणित मास्टर गवंडी आहोत. बॅचलर रोडवर आम्ही पूर्ण केलेले नुकतेच काम येथे आहे.',
+    dummyContractorMsg2: 'येथे अधिकृत WTGCA दर कोटेशनचा तपशील आहे:',
+    dummyContractorMsg3: 'मी तुमच्या १२२० स्क्वेअर फूट लिव्हिंग रूम प्लॅनचे पुनरावलोकन केले आहे. कोटेशन पीडीएफ पाठवत आहे.',
+    dummyCustomerMsg2: 'नमस्कार सर, तुम्ही किचन ग्रॅनाइट काउंटरटॉपचे काम कधी सुरू करू शकता?',
+    dummyContractorMsg4: 'होय सर, आम्ही या शनिवारी डबल मोल्डिंग ग्रॅनाइटचे काम सुरू करू शकतो.',
+    dummyCustomerMsg3: 'नमस्कार, मला सेवाग्राममध्ये २ बाथरूमसाठी अँटी-स्किड टाइल्स हव्या आहेत.',
+    dummyContractorMsg5: 'साइट पाहणी उद्या सकाळी ११:०० वाजता निश्चित केली आहे.',
 
     notificationsTitle: 'सूचना',
     notificationsSub: 'लीड्स, पडताळणी व रिव्ह्यू अपडेट',

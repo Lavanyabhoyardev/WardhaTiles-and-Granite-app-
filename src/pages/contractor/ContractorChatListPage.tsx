@@ -80,7 +80,9 @@ export const ContractorChatListPage: React.FC = () => {
                         <span className="text-[10px] text-slate-400 font-semibold shrink-0">{conv.lastMessageTime}</span>
                       </div>
                       <p className="text-[10px] text-blue-700 font-bold truncate">{conv.projectName}</p>
-                      <p className="text-[11px] text-slate-500 truncate font-medium">{conv.lastMessage}</p>
+                      <p className="text-[11px] text-slate-500 truncate font-medium">
+                        {conv.id === 'conv_c1' ? t.dummyContractorMsg3 : conv.id === 'conv_c2' ? t.dummyContractorMsg4 : conv.id === 'conv_c3' ? t.dummyContractorMsg5 : conv.lastMessage}
+                      </p>
                     </div>
 
                     {conv.unreadCount > 0 && (
@@ -125,7 +127,9 @@ export const ContractorChatListPage: React.FC = () => {
                       <span className="text-[10px] text-slate-400 font-semibold shrink-0">{conv.lastMessageTime}</span>
                     </div>
                     <p className="text-[10px] text-blue-600 font-bold truncate">{conv.projectName}</p>
-                    <p className="text-[11px] text-slate-500 truncate font-medium">{conv.lastMessage}</p>
+                      <p className="text-[11px] text-slate-500 truncate font-medium">
+                        {conv.id === 'conv_c1' ? t.dummyContractorMsg3 : conv.id === 'conv_c2' ? t.dummyContractorMsg4 : conv.id === 'conv_c3' ? t.dummyContractorMsg5 : conv.lastMessage}
+                      </p>
                   </div>
 
                   {conv.unreadCount > 0 && (
