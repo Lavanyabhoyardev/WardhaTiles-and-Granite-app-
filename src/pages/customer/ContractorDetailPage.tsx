@@ -21,12 +21,12 @@ import categoriesData from '../../data/categories.json';
 export const ContractorDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { contractors, projects, toggleFavorite, isFavorite, showToast } = useRole();
+  const { contractors, projects, reviews, toggleFavorite, isFavorite, showToast } = useRole();
 
   const contractor = contractors.find((c) => c.id === id) || contractors[0];
   const favorited = isFavorite(contractor.id);
   const contractorProjects = projects.filter((p) => p.contractorId === contractor.id || p.contractorId === 'c1');
-  const contractorReviews = reviewsData.filter((r) => r.contractorId === contractor.id || r.contractorId === 'c1');
+  const contractorReviews = reviews.filter((r) => r.contractorId === contractor.id || r.contractorId === 'c1');
 
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [selectedGalleryImg, setSelectedGalleryImg] = useState<string | null>(null);
@@ -37,7 +37,7 @@ export const ContractorDetailPage: React.FC = () => {
   };
 
   const handleComplaint = () => {
-    showToast('Complaint ticket initialized under Trade Protection.');
+    navigate('/customer/complaints', { state: { selectedContractor: contractor.businessName } });
   };
 
   return (
@@ -137,18 +137,53 @@ export const ContractorDetailPage: React.FC = () => {
       {/* 5. REVIEWS */}
       <div className="p-3.5 bg-white rounded-2xl border border-slate-200 space-y-3 text-xs">
         <div className="flex items-center justify-between">
-          <h3 className="font-black text-slate-800 uppercase text-[10px] tracking-wider">Reviews</h3>
-          <RatingStars rating={contractor.rating} size="sm" />
+          <div className="flex items-center gap-1.5">
+            <h3 className="font-black text-slate-800 uppercase text-[10px] tracking-wider">Customer Reviews</h3>
+            <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full">
+              {contractorReviews.length}
+            </span>
+          </div>
+          <button
+            onClick={() => navigate('/customer/review', { state: { contractorId: contractor.id } })}
+            className="px-3 py-1 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs rounded-xl shadow-xs flex items-center gap-1 transition-transform active:scale-95"
+          >
+            <Star className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
+            <span>Give Review</span>
+          </button>
         </div>
 
-        <div className="space-y-2">
-          {contractorReviews.slice(0, 2).map((rev) => (
-            <div key={rev.id} className="p-2.5 bg-slate-50 rounded-xl space-y-1 border border-slate-100">
+        <div className="space-y-2.5">
+          {contractorReviews.map((rev) => (
+            <div key={rev.id} className="p-3 bg-slate-50 rounded-2xl space-y-1.5 border border-slate-100">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-bold text-slate-900">{rev.customerName}</span>
-                <span className="text-[9px] text-slate-400">{rev.date}</span>
+                <div className="flex items-center gap-1">
+                  <RatingStars rating={rev.rating} size="sm" />
+                  <span className="text-[9px] text-slate-400 font-medium ml-1">{rev.date}</span>
+                </div>
               </div>
-              <p className="text-[11px] text-slate-600 font-medium">{rev.comment}</p>
+
+              {rev.reason && (
+                <div className="inline-block bg-rose-100 text-rose-800 text-[9px] font-extrabold px-2 py-0.5 rounded border border-rose-200">
+                  Reason: {rev.reason}
+                </div>
+              )}
+
+              <p className="text-[11px] text-slate-600 font-medium leading-relaxed">{rev.comment}</p>
+
+              {rev.photos && rev.photos.length > 0 && (
+                <div className="flex items-center gap-1.5 pt-1 overflow-x-auto scrollbar-none">
+                  {rev.photos.map((pUrl, i) => (
+                    <img
+                      key={i}
+                      src={pUrl}
+                      alt="Review proof"
+                      onClick={() => setSelectedGalleryImg(pUrl)}
+                      className="w-12 h-12 rounded-lg object-cover border border-slate-200 cursor-pointer"
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -173,8 +208,16 @@ export const ContractorDetailPage: React.FC = () => {
         )}
       </div>
 
-      {/* 6. BUTTONS: CHAT, REQUEST QUOTE, COMPLAINT, REPORT */}
+      {/* 6. BUTTONS: CHAT, REQUEST QUOTE, GIVE REVIEW, COMPLAINT, REPORT */}
       <div className="space-y-2 pt-1">
+        <button
+          onClick={() => navigate('/customer/review', { state: { contractorId: contractor.id } })}
+          className="w-full py-3 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-slate-950 font-black text-xs rounded-2xl shadow-md flex items-center justify-center gap-2 transition-transform active:scale-98"
+        >
+          <Star className="w-4 h-4 fill-slate-950 text-slate-950" />
+          <span>Write a Customer Review</span>
+        </button>
+
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => navigate(`/customer/chat/${contractor.id}`)}

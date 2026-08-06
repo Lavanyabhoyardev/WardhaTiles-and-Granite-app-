@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Pin, MessageSquare, ShieldCheck, FileText, ArrowRight } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
+import { getTranslation } from '../../utils/appTranslations';
 
 export const ContractorChatListPage: React.FC = () => {
   const navigate = useNavigate();
-  const { conversations } = useRole();
+  const { conversations, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredConversations = conversations.filter((c) => {
@@ -23,8 +25,8 @@ export const ContractorChatListPage: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between pt-1">
         <div>
-          <h1 className="text-xl font-black text-slate-900 tracking-tight">Customer Messages</h1>
-          <p className="text-xs text-slate-500 font-medium">Manage customer leads & project quotes</p>
+          <h1 className="text-xl font-black text-slate-900 tracking-tight">{t.customerConversations}</h1>
+          <p className="text-xs text-slate-500 font-medium">{t.chatsSub}</p>
         </div>
         <span className="bg-amber-100 text-amber-900 text-[10px] font-black px-2.5 py-1 rounded-full border border-amber-300 flex items-center gap-1">
           <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
@@ -37,7 +39,7 @@ export const ContractorChatListPage: React.FC = () => {
         <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
         <input
           type="text"
-          placeholder="Search customer name or project..."
+          placeholder={t.searchCustomerProject}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="w-full pl-9 pr-3 py-2 rounded-2xl border border-slate-200 text-xs font-semibold bg-white focus:outline-none"
@@ -52,7 +54,7 @@ export const ContractorChatListPage: React.FC = () => {
             <div className="space-y-2">
               <div className="flex items-center gap-1 text-[10px] font-black text-slate-400 uppercase tracking-wider">
                 <Pin className="w-3 h-3 text-amber-500" />
-                <span>Pinned Conversations</span>
+                <span>{t.pinnedConversations}</span>
               </div>
               <div className="space-y-2">
                 {pinnedConversations.map((conv) => (
@@ -96,7 +98,7 @@ export const ContractorChatListPage: React.FC = () => {
           <div className="space-y-2">
             {pinnedConversations.length > 0 && (
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block pt-1">
-                Recent Chats
+                {t.recentChats}
               </span>
             )}
             <div className="space-y-2">
@@ -143,16 +145,16 @@ export const ContractorChatListPage: React.FC = () => {
             <MessageSquare className="w-8 h-8" />
           </div>
           <div>
-            <h3 className="text-base font-black text-slate-900">No customer conversations yet</h3>
+            <h3 className="text-base font-black text-slate-900">{t.noConversations}</h3>
             <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed pt-1">
-              Customer inquiries will appear here automatically when they request quotes.
+              {t.noConversationsSub}
             </p>
           </div>
           <button
             onClick={() => navigate('/contractor/leads')}
             className="px-5 py-2.5 bg-blue-600 text-white text-xs font-bold rounded-2xl shadow-md inline-flex items-center gap-1.5"
           >
-            <span>Browse Leads</span>
+            <span>{t.browseLeads}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

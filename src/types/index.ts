@@ -11,6 +11,14 @@ export type ProjectTimelineStage =
   | 'Completed'
   | 'Warranty Issued';
 
+export type ReviewReason =
+  | 'Poor Work Quality'
+  | 'Delay in Completion'
+  | 'Overcharging'
+  | 'Misbehaviour'
+  | 'Fraud'
+  | 'Other';
+
 export interface Contractor {
   id: string;
   name: string;
@@ -36,6 +44,9 @@ export interface Contractor {
   completedProjectsCount: number;
   bio: string;
   isVerified?: boolean;
+  kycStatus?: 'Verified' | 'Pending' | 'Rejected' | 'Under Review';
+  verificationStatus?: 'Approved' | 'Pending' | 'Suspended' | 'Rejected';
+  subscriptionPlan?: string;
 }
 
 export interface Category {
@@ -62,7 +73,7 @@ export interface Project {
   clientType: 'Residential' | 'Commercial' | 'Industrial';
   materialsUsed: string[];
   estimatedCost: number;
-  status?: 'Completed' | 'Ongoing' | 'Featured';
+  status?: 'Completed' | 'Ongoing' | 'Featured' | 'New' | 'Cancelled';
 }
 
 export interface Lead {
@@ -85,10 +96,19 @@ export interface Lead {
 export interface Review {
   id: string;
   contractorId: string;
+  contractorPhoto?: string;
+  contractorName?: string;
+  projectId?: string;
+  projectName?: string;
+  completedDate?: string;
   customerName: string;
   rating: number;
+  reason?: ReviewReason;
   comment: string;
+  photos?: string[];
   date: string;
+  projectType?: string;
+  verifiedCustomer?: boolean;
 }
 
 export interface Subscription {
@@ -98,6 +118,76 @@ export interface Subscription {
   pricePerYear: number;
   features: string[];
   isPopular?: boolean;
+}
+
+export interface SubscriptionMembership {
+  id: string;
+  contractorId: string;
+  contractorName: string;
+  membershipType: 'Gold Premier' | 'Silver Verified' | 'Bronze Standard';
+  purchaseDate: string;
+  expiryDate: string;
+  paymentStatus: 'Paid' | 'Pending' | 'Failed' | 'Refunded';
+  amount: number;
+  status: 'Active' | 'Expired' | 'Pending Renewal';
+}
+
+export interface InsurancePolicy {
+  id: string;
+  contractorId: string;
+  contractorName: string;
+  workersCovered: number;
+  coverageAmount: number;
+  premium: number;
+  policyStatus: 'Active' | 'Pending' | 'Expired';
+  policyExpiry: string;
+}
+
+export interface CustomerUser {
+  id: string;
+  profile: string;
+  name: string;
+  mobile: string;
+  city: string;
+  status: 'Active' | 'Blocked' | 'Pending';
+  projectsCount: number;
+  reviewsGiven: number;
+  registrationDate: string;
+}
+
+export interface ComplaintRecord {
+  id: string;
+  ticketNo: string;
+  customerName: string;
+  customerPhone?: string;
+  contractorName: string;
+  issueType: string;
+  description: string;
+  date: string;
+  status: 'Pending' | 'In Progress' | 'Resolved' | 'Closed';
+  assignedTo?: string;
+  actionReport?: string;
+  actionReportDate?: string;
+}
+
+export interface ReportRecord {
+  id: string;
+  reportNo: string;
+  reporterName: string;
+  contractorName: string;
+  reason: string;
+  details: string;
+  date: string;
+  status: 'Open' | 'Under Investigation' | 'Warning Issued' | 'Suspended' | 'Banned' | 'Closed';
+}
+
+export interface BroadcastNotification {
+  id: string;
+  title: string;
+  message: string;
+  targetAudience: 'All Customers' | 'All Contractors' | 'Selected Users';
+  sentDate: string;
+  sentBy: string;
 }
 
 export interface ChatMessage {
@@ -149,3 +239,32 @@ export interface Conversation {
     requestedDate: string;
   };
 }
+
+export type AppLanguage = 'en' | 'hi' | 'mr';
+
+export interface AccidentReport {
+  id: string;
+  referenceNo: string;
+  workerName: string;
+  workerId: string;
+  contractorId: string;
+  contractorName: string;
+  projectName: string;
+  siteLocation: string;
+  date: string;
+  time: string;
+  accidentType: 'Minor' | 'Major' | 'Fatal';
+  description: string;
+  hospitalName?: string;
+  policeComplaint?: string;
+  witnessName?: string;
+  photos: string[];
+  videos: string[];
+  status: 'Submitted' | 'Under Review' | 'Approved' | 'Insurance Processing' | 'Closed' | 'Rejected';
+  insuranceStatus?: 'Active' | 'Claim Filed' | 'Disbursed' | 'None';
+  policyNumber?: string;
+  coverageAmount?: number;
+  assignedOfficer?: string;
+  createdDate: string;
+}
+

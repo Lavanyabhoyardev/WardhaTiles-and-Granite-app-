@@ -1,9 +1,36 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Contractor, Lead, Project, BadgeTier, ChatMessage, Conversation, ProjectTimelineStage } from '../types';
+import {
+  Contractor,
+  Lead,
+  Project,
+  BadgeTier,
+  ChatMessage,
+  Conversation,
+  ProjectTimelineStage,
+  Review,
+  CustomerUser,
+  SubscriptionMembership,
+  InsurancePolicy,
+  ComplaintRecord,
+  ReportRecord,
+  BroadcastNotification,
+  AppLanguage,
+  AccidentReport
+} from '../types';
 import contractorsData from '../data/contractors.json';
 import leadsData from '../data/leads.json';
 import projectsData from '../data/projects.json';
 import chatsData from '../data/chats.json';
+import initialReviewsData from '../data/reviews.json';
+import {
+  mockCustomers,
+  mockMemberships,
+  mockInsurancePolicies,
+  mockComplaints,
+  mockReports,
+  mockBroadcastNotifications,
+  mockAccidentReports
+} from '../data/adminData';
 
 interface RoleContextType {
   role: 'customer' | 'contractor';
@@ -37,6 +64,37 @@ interface RoleContextType {
     quoteData?: ChatMessage['quoteData']
   ) => void;
   updateTimelineStage: (convId: string, stage: ProjectTimelineStage) => void;
+
+  // REVIEW STATE
+  reviews: Review[];
+  submittedReviews: Record<string, boolean>;
+  addReview: (newReview: Omit<Review, 'id' | 'date'>) => void;
+  deleteReview: (reviewId: string) => void;
+
+  // GLOBAL LANGUAGE STATE
+  appLanguage: AppLanguage;
+  setAppLanguage: (lang: AppLanguage) => void;
+
+  // LABOUR ACCIDENT REPORTING MODULE
+  accidentReports: AccidentReport[];
+  addAccidentReport: (report: Omit<AccidentReport, 'id' | 'referenceNo' | 'createdDate'>) => AccidentReport;
+  updateAccidentStatus: (id: string, status: AccidentReport['status'], assignedOfficer?: string) => void;
+
+  // ADMIN STATE & ACTIONS
+  customers: CustomerUser[];
+  memberships: SubscriptionMembership[];
+  insurancePolicies: InsurancePolicy[];
+  complaints: ComplaintRecord[];
+  reports: ReportRecord[];
+  broadcastNotifications: BroadcastNotification[];
+  updateCustomerStatus: (id: string, status: CustomerUser['status']) => void;
+  deleteCustomer: (id: string) => void;
+  updateContractorVerification: (id: string, verificationStatus: 'Approved' | 'Pending' | 'Suspended' | 'Rejected') => void;
+  fileComplaint: (newComplaint: { customerName: string; customerPhone?: string; contractorName: string; issueType: string; description: string }) => void;
+  updateComplaintStatus: (id: string, status: ComplaintRecord['status'], actionReport?: string) => void;
+  updateComplaintActionReport: (id: string, actionReport: string) => void;
+  updateReportStatus: (id: string, status: ReportRecord['status']) => void;
+  sendBroadcastNotification: (title: string, message: string, targetAudience: BroadcastNotification['targetAudience']) => void;
 }
 
 const RoleContext = createContext<RoleContextType | undefined>(undefined);
@@ -45,7 +103,14 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [role, setRole] = useState<'customer' | 'contractor'>('customer');
   const [activeContractorId, setActiveContractorId] = useState<string>('c1');
   const [favorites, setFavorites] = useState<string[]>(['c1']);
-  const [contractors, setContractors] = useState<Contractor[]>(contractorsData as Contractor[]);
+  const [contractors, setContractors] = useState<Contractor[]>(
+    (contractorsData as Contractor[]).map((c) => ({
+      ...c,
+      kycStatus: c.kycStatus || 'Verified',
+      verificationStatus: c.verificationStatus || 'Approved',
+      subscriptionPlan: c.badgeTier === 'Gold' ? 'Gold Premier (₹14,999/yr)' : c.badgeTier === 'Silver' ? 'Silver Verified (₹8,999/yr)' : 'Bronze Standard (₹4,999/yr)'
+    }))
+  );
   const [leads, setLeads] = useState<Lead[]>(leadsData as Lead[]);
   const [projects, setProjects] = useState<Project[]>(projectsData as Project[]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -54,6 +119,70 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Chat state
   const [conversations, setConversations] = useState<Conversation[]>(chatsData.conversations as Conversation[]);
   const [messages, setMessages] = useState<ChatMessage[]>(chatsData.initialMessages as ChatMessage[]);
+
+  // Review state
+  const [reviews, setReviews] = useState<Review[]>(initialReviewsData as Review[]);
+  const [submittedReviews, setSubmittedReviews] = useState<Record<string, boolean>>({
+    'p1': true // default demo review submitted for project p1
+  });
+
+  // Admin state
+  const [customers, setCustomers] = useState<CustomerUser[]>(mockCustomers);
+  const [memberships, setMemberships] = useState<SubscriptionMembership[]>(mockMemberships);
+  const [insurancePolicies, setInsurancePolicies] = useState<InsurancePolicy[]>(mockInsurancePolicies);
+  const [complaints, setComplaints] = useState<ComplaintRecord[]>(mockComplaints);
+  const [reports, setReports] = useState<ReportRecord[]>(mockReports);
+  const [broadcastNotifications, setBroadcastNotifications] = useState<BroadcastNotification[]>(mockBroadcastNotifications);
+  // Global Language state
+  const [appLanguage, setAppLanguageState] = useState<AppLanguage>('en');
+
+  // Labour Accident state
+  const [accidentReports, setAccidentReports] = useState<AccidentReport[]>(mockAccidentReports as AccidentReport[]);
+
+  const setAppLanguage = (lang: AppLanguage) => {
+    setAppLanguageState(lang);
+    const msg =
+      lang === 'hi'
+        ? 'भाषा सफलतापूर्वक अपडेट की गई'
+        : lang === 'mr'
+        ? 'भाषा यशस्वीरीत्या अपडेट केली'
+        : 'Language Updated Successfully';
+    showToast(msg);
+  };
+
+  const addAccidentReport = (
+    reportData: Omit<AccidentReport, 'id' | 'referenceNo' | 'createdDate'>
+  ): AccidentReport => {
+    const refNum = `ACC-2026-${Math.floor(100000 + Math.random() * 900000)}`;
+    const newReport: AccidentReport = {
+      ...reportData,
+      id: `acc-${Date.now()}`,
+      referenceNo: refNum,
+      createdDate: new Date().toLocaleString(),
+    };
+    setAccidentReports((prev) => [newReport, ...prev]);
+    showToast(`Accident Report ${refNum} Submitted Successfully!`);
+    return newReport;
+  };
+
+  const updateAccidentStatus = (
+    id: string,
+    status: AccidentReport['status'],
+    assignedOfficer?: string
+  ) => {
+    setAccidentReports((prev) =>
+      prev.map((acc) =>
+        acc.id === id
+          ? {
+              ...acc,
+              status,
+              ...(assignedOfficer ? { assignedOfficer } : {}),
+            }
+          : acc
+      )
+    );
+    showToast(`Accident Report status updated to ${status}`);
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -180,6 +309,110 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     showToast(`Project stage updated to "${stage}"!`);
   };
 
+  const addReview = (newReviewData: Omit<Review, 'id' | 'date'>) => {
+    const reviewId = `rev_${Date.now()}`;
+    const formattedDate = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const fullReview: Review = {
+      ...newReviewData,
+      id: reviewId,
+      date: formattedDate,
+      verifiedCustomer: true,
+    };
+
+    setReviews((prev) => [fullReview, ...prev]);
+
+    if (newReviewData.projectId) {
+      setSubmittedReviews((prev) => ({ ...prev, [newReviewData.projectId!]: true }));
+    }
+
+    // Update contractor rating & review count
+    setContractors((prev) =>
+      prev.map((c) => {
+        if (c.id === newReviewData.contractorId) {
+          const currentTotal = c.rating * c.reviewCount;
+          const newCount = c.reviewCount + 1;
+          const newRating = Number(((currentTotal + newReviewData.rating) / newCount).toFixed(1));
+          return { ...c, rating: newRating, reviewCount: newCount };
+        }
+        return c;
+      })
+    );
+
+    showToast('Thank you! Your contractor review has been published.');
+  };
+
+  const deleteReview = (reviewId: string) => {
+    setReviews((prev) => prev.filter((r) => r.id !== reviewId));
+    showToast('Review removed from system.');
+  };
+
+  // Admin Actions
+  const updateCustomerStatus = (id: string, status: CustomerUser['status']) => {
+    setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
+    showToast(`Customer status updated to ${status}`);
+  };
+
+  const deleteCustomer = (id: string) => {
+    setCustomers((prev) => prev.filter((c) => c.id !== id));
+    showToast('Customer record removed.');
+  };
+
+  const updateContractorVerification = (id: string, verificationStatus: 'Approved' | 'Pending' | 'Suspended' | 'Rejected') => {
+    setContractors((prev) => prev.map((c) => (c.id === id ? { ...c, verificationStatus } : c)));
+    showToast(`Contractor verification updated to ${verificationStatus}`);
+  };
+
+  const fileComplaint = (newComplaint: { customerName: string; customerPhone?: string; contractorName: string; issueType: string; description: string }) => {
+    const randomTicket = `TKT-${Math.floor(1000 + Math.random() * 9000)}`;
+    const newRecord: ComplaintRecord = {
+      id: `cmp-${Date.now()}`,
+      ticketNo: randomTicket,
+      customerName: newComplaint.customerName,
+      customerPhone: newComplaint.customerPhone || '+91 98765 43210',
+      contractorName: newComplaint.contractorName,
+      issueType: newComplaint.issueType,
+      description: newComplaint.description,
+      date: new Date().toISOString().split('T')[0],
+      status: 'Pending',
+    };
+    setComplaints((prev) => [newRecord, ...prev]);
+    showToast(`Complaint ${randomTicket} submitted successfully! Received by WTGCA Admin.`);
+  };
+
+  const updateComplaintStatus = (id: string, status: ComplaintRecord['status'], actionReport?: string) => {
+    const today = new Date().toISOString().split('T')[0];
+    setComplaints((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, status, ...(actionReport ? { actionReport, actionReportDate: today } : {}) } : c))
+    );
+    showToast(`Complaint status updated to ${status}`);
+  };
+
+  const updateComplaintActionReport = (id: string, actionReport: string) => {
+    const today = new Date().toISOString().split('T')[0];
+    setComplaints((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, actionReport, actionReportDate: today, status: 'Resolved' } : c))
+    );
+    showToast('Action report saved and updated for customer visibility!');
+  };
+
+  const updateReportStatus = (id: string, status: ReportRecord['status']) => {
+    setReports((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
+    showToast(`Report case status updated to ${status}`);
+  };
+
+  const sendBroadcastNotification = (title: string, message: string, targetAudience: BroadcastNotification['targetAudience']) => {
+    const newBroadcast: BroadcastNotification = {
+      id: `bn-${Date.now()}`,
+      title,
+      message,
+      targetAudience,
+      sentDate: `${new Date().toISOString().split('T')[0]} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
+      sentBy: 'WTGCA Admin Executive',
+    };
+    setBroadcastNotifications((prev) => [newBroadcast, ...prev]);
+    showToast(`Broadcast notification sent to ${targetAudience}!`);
+  };
+
   return (
     <RoleContext.Provider
       value={{
@@ -206,6 +439,29 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         messages,
         sendMessage,
         updateTimelineStage,
+        reviews,
+        submittedReviews,
+        addReview,
+        deleteReview,
+        appLanguage,
+        setAppLanguage,
+        accidentReports,
+        addAccidentReport,
+        updateAccidentStatus,
+        customers,
+        memberships,
+        insurancePolicies,
+        complaints,
+        reports,
+        broadcastNotifications,
+        updateCustomerStatus,
+        deleteCustomer,
+        updateContractorVerification,
+        fileComplaint,
+        updateComplaintStatus,
+        updateComplaintActionReport,
+        updateReportStatus,
+        sendBroadcastNotification,
       }}
     >
       {children}
@@ -220,3 +476,4 @@ export const useRole = () => {
   }
   return context;
 };
+

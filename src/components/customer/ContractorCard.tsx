@@ -62,21 +62,29 @@ export const ContractorCard: React.FC<ContractorCardProps> = ({ contractor }) =>
         </div>
       </div>
 
-      {/* Bottom Actions: View Profile & Chat */}
-      <div className="p-2 bg-white grid grid-cols-2 gap-2 shrink-0">
+      {/* Bottom Actions: View Profile, Review & Chat */}
+      <div className="p-2 bg-white grid grid-cols-3 gap-1.5 shrink-0">
         <button
           onClick={() => navigate(`/customer/contractor/${contractor.id}`)}
-          className="py-1.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold rounded-xl transition-colors flex items-center justify-center gap-1"
+          className="py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-bold rounded-xl transition-colors flex items-center justify-center gap-1 truncate"
         >
-          <span>View Profile</span>
-          <ArrowRight className="w-3 h-3 text-slate-500" />
+          <span>Profile</span>
+          <ArrowRight className="w-2.5 h-2.5 text-slate-500 shrink-0" />
+        </button>
+
+        <button
+          onClick={() => navigate('/customer/review', { state: { contractorId: contractor.id } })}
+          className="py-1.5 px-2 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[10px] font-bold rounded-xl border border-amber-300 transition-all shadow-xs flex items-center justify-center gap-1 truncate"
+        >
+          <Star className="w-2.5 h-2.5 fill-amber-500 text-amber-500 shrink-0" />
+          <span>Review</span>
         </button>
 
         <button
           onClick={() => navigate(`/customer/chat/${contractor.id}`)}
-          className="py-1.5 px-3 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-1"
+          className="py-1.5 px-2 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded-xl transition-all shadow-xs flex items-center justify-center gap-1 truncate"
         >
-          <MessageSquare className="w-3 h-3 text-amber-300" />
+          <MessageSquare className="w-2.5 h-2.5 text-amber-300 shrink-0" />
           <span>Chat</span>
         </button>
       </div>

@@ -64,14 +64,14 @@ export const ProfilePage: React.FC = () => {
 
         {/* Complaints & Disputes */}
         <div
-          onClick={() => showToast('WTGCA Dispute Helpdesk: No active complaints filed.')}
+          onClick={() => navigate('/customer/complaints')}
           className="p-3.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors"
         >
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-amber-50 text-amber-600">
               <AlertCircle className="w-4 h-4" />
             </div>
-            <span>Trade Complaints & Disputes</span>
+            <span>Trade Complaints & Action Reports</span>
           </div>
           <ChevronRight className="w-4 h-4 text-slate-400" />
         </div>

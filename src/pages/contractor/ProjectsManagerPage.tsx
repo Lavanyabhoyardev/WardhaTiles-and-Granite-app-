@@ -18,9 +18,11 @@ import {
 import { useRole } from '../../context/RoleContext';
 import { ProjectFormModal } from '../../components/contractor/ProjectFormModal';
 import { Project } from '../../types';
+import { getTranslation } from '../../utils/appTranslations';
 
 export const ProjectsManagerPage: React.FC = () => {
-  const { projects, deleteProject, activeContractorId, contractors } = useRole();
+  const { projects, deleteProject, activeContractorId, contractors, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
   const contractor = contractors.find((c) => c.id === activeContractorId) || contractors[0];
 
   const contractorProjects = projects.filter((p) => p.contractorId === activeContractorId || p.contractorId === 'c1');
@@ -44,9 +46,9 @@ export const ProjectsManagerPage: React.FC = () => {
       {/* HEADER SECTION */}
       <div className="flex items-start justify-between pt-1">
         <div className="space-y-0.5">
-          <h1 className="text-xl font-black text-slate-900 tracking-tight">Manage Projects</h1>
+          <h1 className="text-xl font-black text-slate-900 tracking-tight">{t.projectsPortfolio}</h1>
           <p className="text-xs text-slate-500 font-medium">
-            Showcase your completed work to attract more customers.
+            {t.projectsSub}
           </p>
         </div>
 
@@ -89,12 +91,12 @@ export const ProjectsManagerPage: React.FC = () => {
 
       {/* HORIZONTAL FILTERS */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-        {['All', 'Completed', 'Ongoing', 'Featured', 'Recently Added'].map((filter) => (
+        {[t.filterAll, t.filterCompleted, t.filterOngoing, t.filterFeatured, t.filterRecent].map((filter, i) => (
           <button
             key={filter}
-            onClick={() => setActiveFilter(filter)}
+            onClick={() => setActiveFilter(['All','Completed','Ongoing','Featured','Recently Added'][i])}
             className={`px-3 py-1.5 rounded-xl text-[10px] font-bold shrink-0 transition-all ${
-              activeFilter === filter
+              activeFilter === ['All','Completed','Ongoing','Featured','Recently Added'][i]
                 ? 'bg-slate-900 text-white shadow-md'
                 : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
             }`}
@@ -210,9 +212,9 @@ export const ProjectsManagerPage: React.FC = () => {
             <FolderPlus className="w-8 h-8" />
           </div>
           <div>
-            <h3 className="text-base font-black text-slate-900">No projects added yet</h3>
+            <h3 className="text-base font-black text-slate-900">{t.noProjects}</h3>
             <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed pt-1">
-              Adding project photos increases customer quote requests by over 300%.
+              {t.noProjectsSub}
             </p>
           </div>
           <button
@@ -220,7 +222,7 @@ export const ProjectsManagerPage: React.FC = () => {
             className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-2xl shadow-md inline-flex items-center gap-1.5 transition-transform active:scale-95"
           >
             <Plus className="w-4 h-4 font-black" />
-            <span>Add First Project</span>
+            <span>{t.addProject}</span>
           </button>
         </div>
       )}

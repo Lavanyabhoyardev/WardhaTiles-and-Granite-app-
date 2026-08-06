@@ -11,9 +11,11 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
+import { getTranslation } from '../../utils/appTranslations';
 
 export const MobileBottomNav: React.FC = () => {
-  const { role, conversations, leads } = useRole();
+  const { role, conversations, leads, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
   const location = useLocation();
 
   const totalUnreadChats = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
@@ -90,69 +92,69 @@ export const MobileBottomNav: React.FC = () => {
           {/* CONTRACTOR MODE NAVIGATION */}
           <Link
             to="/contractor"
-            className={`flex flex-col items-center gap-1 transition-all ${
-              isActive('/contractor') ? 'text-blue-600 font-black scale-105' : 'text-slate-500 font-semibold'
+            className={`flex flex-col items-center gap-0.5 transition-colors ${
+              isActive('/contractor') ? 'text-blue-600 font-bold' : 'text-slate-500 font-medium'
             }`}
           >
-            <LayoutDashboard className="w-5 h-5" />
-            <span className="text-[10px]">Overview</span>
+            <LayoutDashboard className="w-[18px] h-[18px]" />
+            <span className="text-[10px]">{t.home}</span>
           </Link>
 
           <Link
             to="/contractor/leads"
-            className={`flex flex-col items-center gap-1 transition-all relative ${
-              isActive('/contractor/leads') ? 'text-blue-600 font-black scale-105' : 'text-slate-500 font-semibold'
+            className={`flex flex-col items-center gap-0.5 transition-colors relative ${
+              isActive('/contractor/leads') ? 'text-blue-600 font-bold' : 'text-slate-500 font-medium'
             }`}
           >
             <div className="relative">
-              <FileText className="w-5 h-5" />
+              <FileText className="w-[18px] h-[18px]" />
               {pendingLeadsCount > 0 && (
-                <span className="absolute -top-1 -right-2 bg-amber-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-2 bg-blue-600 text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
                   {pendingLeadsCount}
                 </span>
               )}
             </div>
-            <span className="text-[10px]">Leads</span>
+            <span className="text-[10px]">{t.leads}</span>
           </Link>
 
           {/* CONTRACTOR CHATS ITEM */}
           <Link
             to="/contractor/chats"
-            className={`flex flex-col items-center gap-1 transition-all relative ${
+            className={`flex flex-col items-center gap-0.5 transition-colors relative ${
               isActive('/contractor/chats') || location.pathname.startsWith('/contractor/chat/')
-                ? 'text-blue-600 font-black scale-105'
-                : 'text-slate-500 font-semibold'
+                ? 'text-blue-600 font-bold'
+                : 'text-slate-500 font-medium'
             }`}
           >
             <div className="relative">
-              <MessageSquare className="w-5 h-5" />
+              <MessageSquare className="w-[18px] h-[18px]" />
               {totalUnreadChats > 0 && (
-                <span className="absolute -top-1 -right-2 bg-amber-500 text-slate-950 text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md">
+                <span className="absolute -top-1 -right-2 bg-blue-600 text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
                   {totalUnreadChats}
                 </span>
               )}
             </div>
-            <span className="text-[10px]">Chats</span>
+            <span className="text-[10px]">{t.chats}</span>
           </Link>
 
           <Link
             to="/contractor/projects"
-            className={`flex flex-col items-center gap-1 transition-all ${
-              isActive('/contractor/projects') ? 'text-blue-600 font-black scale-105' : 'text-slate-500 font-semibold'
+            className={`flex flex-col items-center gap-0.5 transition-colors ${
+              isActive('/contractor/projects') ? 'text-blue-600 font-bold' : 'text-slate-500 font-medium'
             }`}
           >
-            <Layers className="w-5 h-5" />
-            <span className="text-[10px]">Portfolio</span>
+            <Layers className="w-[18px] h-[18px]" />
+            <span className="text-[10px]">{t.portfolio}</span>
           </Link>
 
           <Link
             to="/contractor/digital-id"
-            className={`flex flex-col items-center gap-1 transition-all ${
-              isActive('/contractor/digital-id') ? 'text-amber-500 font-black scale-105' : 'text-slate-500 font-semibold'
+            className={`flex flex-col items-center gap-0.5 transition-colors ${
+              isActive('/contractor/digital-id') ? 'text-blue-600 font-bold' : 'text-slate-500 font-medium'
             }`}
           >
-            <ShieldCheck className="w-5 h-5 text-amber-500" />
-            <span className="text-[10px]">QR Card</span>
+            <ShieldCheck className="w-[18px] h-[18px]" />
+            <span className="text-[10px]">{t.qrCard}</span>
           </Link>
         </>
       )}

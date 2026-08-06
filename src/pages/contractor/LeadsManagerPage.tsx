@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { FileText, Search } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
 import { LeadCard } from '../../components/contractor/LeadCard';
+import { getTranslation } from '../../utils/appTranslations';
 
 export const LeadsManagerPage: React.FC = () => {
-  const { leads } = useRole();
+  const { leads, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
   const [filterStatus, setFilterStatus] = useState<string>('All');
 
   const filteredLeads = leads.filter((lead) => {
@@ -14,8 +16,8 @@ export const LeadsManagerPage: React.FC = () => {
   return (
     <div className="space-y-4 pb-6 font-['Inter',sans-serif]">
       <div>
-        <h1 className="text-xl font-black text-slate-900">Customer Leads & Quotes</h1>
-        <p className="text-xs text-slate-500">Respond with rate quotes to win Wardha projects.</p>
+        <h1 className="text-xl font-black text-slate-900">{t.customerLeads}</h1>
+        <p className="text-xs text-slate-500">{t.leadsSubtitle}</p>
       </div>
 
       {/* Filter Tabs */}

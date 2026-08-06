@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
 import { ProjectTimelineStage, ChatMessage } from '../../types';
+import { DigitalAgreementModal } from '../../components/common/DigitalAgreementModal';
+import { WarrantyGeneratorModal } from '../../components/common/WarrantyGeneratorModal';
 
 export const ContractorChatDetailPage: React.FC = () => {
   const { chatId } = useParams<{ chatId: string }>();
@@ -30,6 +32,8 @@ export const ContractorChatDetailPage: React.FC = () => {
   const [inputMsg, setInputMsg] = useState('');
   const [showQuoteSheet, setShowQuoteSheet] = useState(false);
   const [showRequirementModal, setShowRequirementModal] = useState(false);
+  const [showAgreementModal, setShowAgreementModal] = useState(false);
+  const [showWarrantyModal, setShowWarrantyModal] = useState(false);
 
   // Quote Form State inside sheet
   const [materialCost, setMaterialCost] = useState<number>(98000);
@@ -305,9 +309,27 @@ export const ContractorChatDetailPage: React.FC = () => {
           <Calculator className="w-4 h-4 text-amber-600" />
         </button>
 
+        <button
+          type="button"
+          onClick={() => setShowAgreementModal(true)}
+          className="p-2 bg-blue-100 text-blue-900 rounded-xl font-bold text-xs flex items-center gap-1 shrink-0"
+          title="Open Agreement Contract"
+        >
+          <FileCheck className="w-4 h-4 text-blue-600" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowWarrantyModal(true)}
+          className="p-2 bg-emerald-100 text-emerald-900 rounded-xl font-bold text-xs flex items-center gap-1 shrink-0"
+          title="Issue Warranty Card"
+        >
+          <Sparkles className="w-4 h-4 text-emerald-600" />
+        </button>
+
         <input
           type="text"
-          placeholder="Type message to customer..."
+          placeholder="Type message..."
           value={inputMsg}
           onChange={(e) => setInputMsg(e.target.value)}
           className="flex-1 px-3 py-2 bg-slate-100 rounded-xl text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -405,6 +427,19 @@ export const ContractorChatDetailPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* DIGITAL AGREEMENT & WARRANTY MODALS */}
+      <DigitalAgreementModal
+        isOpen={showAgreementModal}
+        onClose={() => setShowAgreementModal(false)}
+        customerName={conv.customerName}
+      />
+
+      <WarrantyGeneratorModal
+        isOpen={showWarrantyModal}
+        onClose={() => setShowWarrantyModal(false)}
+        customerName={conv.customerName}
+      />
     </div>
   );
 };

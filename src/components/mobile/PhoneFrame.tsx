@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Wifi, Signal, Battery, Layers, ShieldCheck, UserCheck, Building2, Sparkles, Smartphone } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
@@ -36,7 +37,7 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({ children }) => {
 
         {/* Quick Role Switcher on Desktop Canvas (outside phone) */}
         <div className="flex items-center justify-center gap-3 pt-2">
-          <span className="text-xs text-slate-400 font-semibold">Active Role:</span>
+          <span className="text-xs text-slate-400 font-semibold">Active Portal:</span>
           <div className="bg-slate-900/90 p-1 rounded-2xl border border-slate-800 flex items-center gap-1 shadow-lg">
             <button
               onClick={() => setRole('customer')}
@@ -60,6 +61,13 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({ children }) => {
               <UserCheck className="w-3.5 h-3.5" />
               Contractor App
             </button>
+            <Link
+              to="/admin"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold transition-all bg-indigo-600/30 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40"
+            >
+              <Layers className="w-3.5 h-3.5 text-blue-400" />
+              Admin Web Portal
+            </Link>
           </div>
         </div>
       </div>

@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-import { User, Building2, Phone, MapPin, Award, Save, ShieldCheck, FileCheck, Layers } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { User, Building2, Phone, MapPin, Award, Save, ShieldCheck, FileCheck, Layers, Settings, Globe, ChevronRight } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
 import { VerifiedBadge } from '../../components/common/VerifiedBadge';
+import { getTranslation } from '../../utils/appTranslations';
 
 export const ProfileManagerPage: React.FC = () => {
-  const { activeContractorId, contractors, updateContractorProfile } = useRole();
+  const navigate = useNavigate();
+  const { activeContractorId, contractors, updateContractorProfile, appLanguage } = useRole();
+  const t = getTranslation(appLanguage);
   const contractor = contractors.find((c) => c.id === activeContractorId) || contractors[0];
 
   const [name, setName] = useState(contractor.name);
@@ -39,14 +43,36 @@ export const ProfileManagerPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-16 max-w-4xl mx-auto">
+    <div className="space-y-6 pb-16 max-w-4xl mx-auto font-['Inter',sans-serif]">
+      {/* Top Header */}
       <div className="flex items-center justify-between border-b border-slate-200 pb-4">
         <div>
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">Contractor Management</span>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight">Edit Business Profile</h1>
-          <p className="text-sm text-slate-500">Update details visible to homeowners on the WTGCA directory.</p>
+          <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">{t.profileAndAccount}</span>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">{t.editBusinessProfile}</h1>
         </div>
         <VerifiedBadge tier={contractor.badgeTier} size="md" />
+      </div>
+
+      {/* Quick Settings & Language Navigation Banner */}
+      <div className="bg-gradient-to-r from-blue-900 to-slate-900 text-white p-4 rounded-3xl shadow-sm flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-blue-400">
+            <Globe className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-bold">{t.settingsAndLanguage}</h3>
+            <p className="text-xs text-slate-300">
+              Current Language: <strong className="text-white">{appLanguage === 'en' ? '🇬🇧 English' : appLanguage === 'hi' ? '🇮🇳 हिन्दी' : '🇮🇳 मराठी'}</strong>
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={() => navigate('/contractor/settings')}
+          className="py-2 px-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl flex items-center gap-1 transition-all"
+        >
+          <span>{t.settings}</span>
+          <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
 
       <form onSubmit={handleSubmit} className="glass-card rounded-3xl p-8 bg-white border border-slate-200 shadow-xl space-y-6">
