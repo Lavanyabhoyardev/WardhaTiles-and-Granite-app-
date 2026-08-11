@@ -251,8 +251,8 @@ export const SubscriptionPage: React.FC = () => {
                 <span className="font-bold text-blue-700">₹{selectedPlanForUpgrade.pricePerYear.toLocaleString('en-IN')} / year</span>
               </div>
               <div className="flex justify-between text-[10px] text-slate-400">
-                <span>GST Tax (Included):</span>
-                <span>WTGCA Secretariat Account</span>
+                <span>Tax Status:</span>
+                <span>Zero GST / Direct Annual Membership</span>
               </div>
             </div>
 

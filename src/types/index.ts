@@ -19,6 +19,16 @@ export type ReviewReason =
   | 'Fraud'
   | 'Other';
 
+export interface StandardRate {
+  id: string;
+  minRate: number;
+  maxRate: number;
+  unit: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Contractor {
   id: string;
   name: string;
@@ -47,6 +57,8 @@ export interface Contractor {
   kycStatus?: 'Verified' | 'Pending' | 'Rejected' | 'Under Review';
   verificationStatus?: 'Approved' | 'Pending' | 'Suspended' | 'Rejected';
   subscriptionPlan?: string;
+  workType?: string;
+  standardRateId?: string;
 }
 
 export interface Category {

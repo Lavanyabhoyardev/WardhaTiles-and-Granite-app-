@@ -201,7 +201,6 @@ export const ContractorDetailPage: React.FC = () => {
 
         {showMoreDetails && (
           <div className="p-3.5 border-t border-slate-200 text-xs space-y-2 text-slate-600 bg-white">
-            <p>GST License: <span className="font-mono font-bold text-slate-900">{contractor.gstNumber}</span></p>
             <p>WTGCA Registration ID: <span className="font-bold text-slate-900">{contractor.associationId}</span></p>
             <p>Total Installed Volume: <span className="font-bold text-slate-900">{(contractor.totalSqftInstalled / 1000).toFixed(0)}k Sq.Ft</span></p>
           </div>

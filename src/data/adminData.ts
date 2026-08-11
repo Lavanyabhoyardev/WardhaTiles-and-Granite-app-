@@ -7,8 +7,39 @@ import {
   BroadcastNotification,
   Contractor,
   Project,
-  Review
+  Review,
+  StandardRate
 } from '../types';
+
+export const mockStandardRates: StandardRate[] = [
+  {
+    id: 'rate-1',
+    minRate: 40,
+    maxRate: 65,
+    unit: 'sq.ft.',
+    isActive: true,
+    createdAt: '2026-08-01',
+    updatedAt: '2026-08-01',
+  },
+  {
+    id: 'rate-2',
+    minRate: 65,
+    maxRate: 90,
+    unit: 'sq.ft.',
+    isActive: true,
+    createdAt: '2026-08-01',
+    updatedAt: '2026-08-01',
+  },
+  {
+    id: 'rate-3',
+    minRate: 90,
+    maxRate: 120,
+    unit: 'sq.ft.',
+    isActive: true,
+    createdAt: '2026-08-01',
+    updatedAt: '2026-08-01',
+  },
+];
 
 export const mockCustomers: CustomerUser[] = [
   {

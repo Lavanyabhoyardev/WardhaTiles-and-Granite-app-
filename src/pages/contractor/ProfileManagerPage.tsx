@@ -189,16 +189,6 @@ export const ProfileManagerPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">GST Registration Number</label>
-          <input
-            type="text"
-            value={gstNumber}
-            onChange={(e) => setGstNumber(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold"
-          />
-        </div>
-
-        <div>
           <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">Business & Craftsmanship Overview</label>
           <textarea
             rows={4}

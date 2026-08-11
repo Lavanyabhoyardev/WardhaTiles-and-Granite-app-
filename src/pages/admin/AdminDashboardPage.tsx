@@ -34,9 +34,12 @@ import {
   AlertTriangle,
   Lock,
   Crown,
+  Tag,
+  Plus,
+  Edit,
 } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
-import { CustomerUser, Contractor, SubscriptionMembership, InsurancePolicy, ComplaintRecord, Review, Project } from '../../types';
+import { CustomerUser, Contractor, SubscriptionMembership, InsurancePolicy, ComplaintRecord, Review, Project, StandardRate } from '../../types';
 import { downloadComplaintReportPDF } from '../../utils/reportDownloader';
 
 type AdminRole = 'Admin' | 'SuperAdmin';
@@ -54,7 +57,8 @@ type SidebarTab =
   | 'Workers'
   | 'AccidentReports'
   | 'Notifications'
-  | 'Settings';
+  | 'Settings'
+  | 'Standard Rates';
 
 export const AdminDashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -76,8 +80,21 @@ export const AdminDashboardPage: React.FC = () => {
     sendBroadcastNotification,
     accidentReports,
     updateAccidentStatus,
+    standardRates,
+    addStandardRate,
+    updateStandardRate,
+    toggleStandardRateActive,
+    deleteStandardRate,
     showToast,
   } = useRole();
+
+  // Standard Rates Modal State
+  const [isRateModalOpen, setIsRateModalOpen] = useState<boolean>(false);
+  const [editingRate, setEditingRate] = useState<StandardRate | null>(null);
+  const [rateFormMin, setRateFormMin] = useState<number | ''>('');
+  const [rateFormMax, setRateFormMax] = useState<number | ''>('');
+  const [rateFormUnit, setRateFormUnit] = useState<string>('sq.ft.');
+  const [rateFormIsActive, setRateFormIsActive] = useState<boolean>(true);
 
   const [adminRole, setAdminRole] = useState<AdminRole>('SuperAdmin');
   const isSuperAdmin = adminRole === 'SuperAdmin';
@@ -303,6 +320,7 @@ export const AdminDashboardPage: React.FC = () => {
                 { label: 'Workers', icon: Users },
                 { label: 'Notifications', icon: Bell },
                 { label: 'Settings', icon: Settings },
+                { label: 'Standard Rates', icon: Tag },
               ].map((menu) => {
                 const Icon = menu.icon;
                 const targetTab = (menu as any).tab || menu.label;
@@ -1562,6 +1580,127 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
           )}
 
+          {/* ========================================================= */}
+          {/* STANDARD RATES MANAGEMENT PAGE */}
+          {/* ========================================================= */}
+          {activeTab === 'Standard Rates' && (
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111827]">Standard Rates Management</h2>
+                  <p className="text-xs text-[#6B7280]">
+                    Configure admin-approved standard rate options for contractor KYC onboarding. Contractors select from active tiers.
+                  </p>
+                </div>
+                <RestrictedButton
+                  label="+ Add Standard Rate"
+                  onClick={() => {
+                    setEditingRate(null);
+                    setRateFormMin('');
+                    setRateFormMax('');
+                    setRateFormUnit('sq.ft.');
+                    setRateFormIsActive(true);
+                    setIsRateModalOpen(true);
+                  }}
+                  className="px-4 py-2 bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-sm flex items-center gap-1.5 shrink-0"
+                />
+              </div>
+
+              {/* Notice Banner */}
+              <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl flex items-start gap-3 text-xs text-blue-900">
+                <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold">Admin-Enforced Rate Policy</p>
+                  <p className="text-[11px] text-blue-700 mt-0.5">
+                    Contractors cannot manually input custom pricing. They must choose from active standard rates configured below. Disabling a rate hides it from future KYC onboarding dropdowns without affecting existing contractor records.
+                  </p>
+                </div>
+              </div>
+
+              {/* Standard Rates Table */}
+              <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm overflow-hidden">
+                <div className="overflow-x-auto scrollbar-none">
+                  <table className="w-full text-left text-xs text-[#111827] whitespace-nowrap">
+                    <thead className="bg-[#F8FAFC] text-[11px] font-semibold text-[#6B7280] border-b border-[#E5E7EB]">
+                      <tr>
+                        <th className="p-3">Display Label</th>
+                        <th className="p-3">Min Rate (₹)</th>
+                        <th className="p-3">Max Rate (₹)</th>
+                        <th className="p-3">Unit</th>
+                        <th className="p-3">Status</th>
+                        <th className="p-3">Created / Updated</th>
+                        <th className="p-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E5E7EB]">
+                      {standardRates.map((rate) => (
+                        <tr key={rate.id} className="hover:bg-[#F8FAFC]">
+                          <td className="p-3 font-bold text-[#2563EB] text-sm">
+                            ₹{rate.minRate} - ₹{rate.maxRate} / {rate.unit}
+                          </td>
+                          <td className="p-3 font-semibold text-[#111827]">₹{rate.minRate}</td>
+                          <td className="p-3 font-semibold text-[#111827]">₹{rate.maxRate}</td>
+                          <td className="p-3 text-[#6B7280]">{rate.unit}</td>
+                          <td className="p-3">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${
+                                rate.isActive
+                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                  : 'bg-slate-100 text-slate-600 border-slate-200'
+                              }`}
+                            >
+                              {rate.isActive ? 'Active' : 'Inactive'}
+                            </span>
+                          </td>
+                          <td className="p-3 text-[#6B7280] text-[11px] font-mono">
+                            {rate.updatedAt || rate.createdAt}
+                          </td>
+                          <td className="p-3 text-right space-x-2">
+                            <button
+                              onClick={() => toggleStandardRateActive(rate.id)}
+                              className={`px-2.5 py-1 rounded text-[11px] font-semibold border ${
+                                rate.isActive
+                                  ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
+                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                              }`}
+                            >
+                              {rate.isActive ? 'Disable' : 'Enable'}
+                            </button>
+                            <button
+                              onClick={() => {
+                                setEditingRate(rate);
+                                setRateFormMin(rate.minRate);
+                                setRateFormMax(rate.maxRate);
+                                setRateFormUnit(rate.unit);
+                                setRateFormIsActive(rate.isActive);
+                                setIsRateModalOpen(true);
+                              }}
+                              className="px-2.5 py-1 bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 rounded text-[11px] font-semibold"
+                            >
+                              Edit
+                            </button>
+                            <RestrictedButton
+                              label="Delete"
+                              onClick={() => deleteStandardRate(rate.id)}
+                              className="px-2.5 py-1 bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 rounded text-[11px] font-semibold"
+                            />
+                          </td>
+                        </tr>
+                      ))}
+                      {standardRates.length === 0 && (
+                        <tr>
+                          <td colSpan={7} className="p-6 text-center text-[#6B7280]">
+                            No standard rates configured yet. Click "+ Add Standard Rate" above.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
+
         </main>
       </div>
 
@@ -1859,6 +1998,142 @@ export const AdminDashboardPage: React.FC = () => {
               <button
                 onClick={() => setActionReportModalCmp(null)}
                 className="px-4 py-2.5 bg-[#F8FAFC] border border-[#E5E7EB] text-[#6B7280] hover:text-[#111827] rounded-lg font-semibold text-xs"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ADD / EDIT STANDARD RATE MODAL */}
+      {isRateModalOpen && (
+        <div
+          onClick={() => setIsRateModalOpen(false)}
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl border border-[#E5E7EB] max-w-md w-full p-5 space-y-4 shadow-2xl text-xs font-['Inter',sans-serif]"
+          >
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+              <h3 className="font-bold text-[#111827] text-sm flex items-center gap-2">
+                <Tag className="w-4 h-4 text-[#2563EB]" />
+                <span>{editingRate ? 'Edit Standard Rate' : 'Add New Standard Rate'}</span>
+              </h3>
+              <button
+                onClick={() => setIsRateModalOpen(false)}
+                className="p-1 rounded-lg text-[#6B7280] hover:text-[#111827]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Form inputs */}
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Minimum Rate (₹) *
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={rateFormMin}
+                    onChange={(e) => setRateFormMin(e.target.value ? Number(e.target.value) : '')}
+                    placeholder="e.g. 40"
+                    className="w-full bg-[#F8FAFC] border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2563EB]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Maximum Rate (₹) *
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={rateFormMax}
+                    onChange={(e) => setRateFormMax(e.target.value ? Number(e.target.value) : '')}
+                    placeholder="e.g. 65"
+                    className="w-full bg-[#F8FAFC] border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2563EB]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Pricing Unit *
+                </label>
+                <input
+                  type="text"
+                  value={rateFormUnit}
+                  onChange={(e) => setRateFormUnit(e.target.value)}
+                  placeholder="e.g. sq.ft."
+                  className="w-full bg-[#F8FAFC] border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2563EB]"
+                />
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <input
+                  type="checkbox"
+                  id="rateActiveCheck"
+                  checked={rateFormIsActive}
+                  onChange={(e) => setRateFormIsActive(e.target.checked)}
+                  className="w-4 h-4 text-[#2563EB] rounded"
+                />
+                <label htmlFor="rateActiveCheck" className="text-xs font-bold text-slate-700">
+                  Active (Available in contractor KYC onboarding dropdown)
+                </label>
+              </div>
+
+              {/* Live Preview */}
+              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+                <span className="text-[10px] font-bold uppercase text-slate-500 block">Live Preview Label</span>
+                <span className="text-sm font-black text-[#2563EB]">
+                  ₹{rateFormMin || '0'} - ₹{rateFormMax || '0'} / {rateFormUnit || 'sq.ft.'}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 pt-2">
+              <button
+                onClick={() => {
+                  if (typeof rateFormMin !== 'number' || typeof rateFormMax !== 'number') {
+                    showToast('Please enter valid minimum and maximum rates.');
+                    return;
+                  }
+                  if (rateFormMin <= 0 || rateFormMax <= 0) {
+                    showToast('Rates must be positive numbers.');
+                    return;
+                  }
+                  if (rateFormMin >= rateFormMax) {
+                    showToast('Minimum rate must be less than maximum rate.');
+                    return;
+                  }
+                  if (!rateFormUnit.trim()) {
+                    showToast('Please specify a unit (e.g. sq.ft.).');
+                    return;
+                  }
+
+                  if (editingRate) {
+                    updateStandardRate(editingRate.id, {
+                      minRate: rateFormMin,
+                      maxRate: rateFormMax,
+                      unit: rateFormUnit.trim(),
+                      isActive: rateFormIsActive,
+                    });
+                  } else {
+                    addStandardRate(rateFormMin, rateFormMax, rateFormUnit.trim(), rateFormIsActive);
+                  }
+                  setIsRateModalOpen(false);
+                }}
+                className="flex-1 py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-sm transition-colors"
+              >
+                {editingRate ? 'Update Rate' : 'Save Standard Rate'}
+              </button>
+              <button
+                onClick={() => setIsRateModalOpen(false)}
+                className="px-4 py-2.5 bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 rounded-xl font-semibold text-xs"
               >
                 Cancel
               </button>

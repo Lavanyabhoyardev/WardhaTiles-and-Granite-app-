@@ -15,7 +15,8 @@ import {
   ReportRecord,
   BroadcastNotification,
   AppLanguage,
-  AccidentReport
+  AccidentReport,
+  StandardRate
 } from '../types';
 import contractorsData from '../data/contractors.json';
 import leadsData from '../data/leads.json';
@@ -29,7 +30,8 @@ import {
   mockComplaints,
   mockReports,
   mockBroadcastNotifications,
-  mockAccidentReports
+  mockAccidentReports,
+  mockStandardRates
 } from '../data/adminData';
 
 interface RoleContextType {
@@ -87,6 +89,12 @@ interface RoleContextType {
   complaints: ComplaintRecord[];
   reports: ReportRecord[];
   broadcastNotifications: BroadcastNotification[];
+  standardRates: StandardRate[];
+  addStandardRate: (minRate: number, maxRate: number, unit?: string, isActive?: boolean) => void;
+  updateStandardRate: (id: string, update: Partial<StandardRate>) => void;
+  toggleStandardRateActive: (id: string) => void;
+  deleteStandardRate: (id: string) => void;
+  getActiveStandardRates: () => StandardRate[];
   updateCustomerStatus: (id: string, status: CustomerUser['status']) => void;
   deleteCustomer: (id: string) => void;
   updateContractorVerification: (id: string, verificationStatus: 'Approved' | 'Pending' | 'Suspended' | 'Rejected') => void;
@@ -413,6 +421,55 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     showToast(`Broadcast notification sent to ${targetAudience}!`);
   };
 
+  // Standard Rates State & Actions
+  const [standardRates, setStandardRates] = useState<StandardRate[]>(mockStandardRates);
+
+  const addStandardRate = (minRate: number, maxRate: number, unit = 'sq.ft.', isActive = true) => {
+    const today = new Date().toISOString().split('T')[0];
+    const newRate: StandardRate = {
+      id: `rate-${Date.now()}`,
+      minRate,
+      maxRate,
+      unit,
+      isActive,
+      createdAt: today,
+      updatedAt: today,
+    };
+    setStandardRates((prev) => [...prev, newRate]);
+    showToast(`New Standard Rate ₹${minRate} - ₹${maxRate} / ${unit} created!`);
+  };
+
+  const updateStandardRate = (id: string, update: Partial<StandardRate>) => {
+    const today = new Date().toISOString().split('T')[0];
+    setStandardRates((prev) =>
+      prev.map((r) => (r.id === id ? { ...r, ...update, updatedAt: today } : r))
+    );
+    showToast('Standard rate updated successfully!');
+  };
+
+  const toggleStandardRateActive = (id: string) => {
+    const today = new Date().toISOString().split('T')[0];
+    setStandardRates((prev) =>
+      prev.map((r) => {
+        if (r.id === id) {
+          const nextActive = !r.isActive;
+          showToast(`Standard rate ${nextActive ? 'Enabled' : 'Disabled'}`);
+          return { ...r, isActive: nextActive, updatedAt: today };
+        }
+        return r;
+      })
+    );
+  };
+
+  const deleteStandardRate = (id: string) => {
+    setStandardRates((prev) => prev.filter((r) => r.id !== id));
+    showToast('Standard rate deleted.');
+  };
+
+  const getActiveStandardRates = () => {
+    return standardRates.filter((r) => r.isActive);
+  };
+
   return (
     <RoleContext.Provider
       value={{
@@ -454,6 +511,12 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         complaints,
         reports,
         broadcastNotifications,
+        standardRates,
+        addStandardRate,
+        updateStandardRate,
+        toggleStandardRateActive,
+        deleteStandardRate,
+        getActiveStandardRates,
         updateCustomerStatus,
         deleteCustomer,
         updateContractorVerification,

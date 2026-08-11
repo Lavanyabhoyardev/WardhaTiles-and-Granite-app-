@@ -31,13 +31,13 @@ import { useRole } from '../../context/RoleContext';
 
 export const ContractorOnboardingPage: React.FC = () => {
   const navigate = useNavigate();
-  const { setRole, showToast } = useRole();
+  const { setRole, showToast, getActiveStandardRates, updateContractorProfile } = useRole();
 
   // Language state
   const [lang, setLang] = useState<Language>('en');
   const t = onboardingTranslations[lang];
 
-  // Current onboarding step (0 = Language, 1 = Welcome, 2 = Mobile/OTP, ... 11 = KYC Success)
+  // Current onboarding step (0 = Language, 1 = Welcome, 2 = Mobile/OTP, ... 10 = KYC Success)
   const [step, setStep] = useState<number>(0);
 
   // Form State with realistic fake default values
@@ -46,7 +46,7 @@ export const ContractorOnboardingPage: React.FC = () => {
   const [otpSent, setOtpSent] = useState(false);
   
   const [fullName, setFullName] = useState('Ramesh Sharma');
-  const [businessName, setBusinessName] = useState('Sharma Tiles & Granite Works');
+  const [businessName, setBusinessName] = useState('Ramesh Sharma');
   const [city, setCity] = useState('Wardha');
   const [district, setDistrict] = useState('Wardha');
 
@@ -57,25 +57,27 @@ export const ContractorOnboardingPage: React.FC = () => {
   const [isCapturingSelfie, setIsCapturingSelfie] = useState(false);
   const [selfieCaptured, setSelfieCaptured] = useState(false);
 
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(['Tiles', 'Granite']);
-  const [experience, setExperience] = useState('5-10 Years');
-  const [priceRange, setPriceRange] = useState('₹40 - ₹65 / sq.ft');
+  const [workType, setWorkType] = useState<string>('Tiles job contract');
+  const [experience, setExperience] = useState('5 - 10 Years');
+  const [selectedStandardRateId, setSelectedStandardRateId] = useState<string>('rate-1');
   const [serviceArea, setServiceArea] = useState('Wardha City & 25km Radius');
+
+  const activeRates = getActiveStandardRates();
 
   const [shopPhotoUploaded, setShopPhotoUploaded] = useState(true);
   const [workPhotosUploaded, setWorkPhotosUploaded] = useState(true);
   const [gstUploaded, setGstUploaded] = useState(false);
   const [visitingCardUploaded, setVisitingCardUploaded] = useState(true);
 
-  const [accountHolder, setAccountHolder] = useState('Ramesh Sharma');
-  const [accountNumber, setAccountNumber] = useState('38491029384');
-  const [ifscCode, setIfscCode] = useState('SBIN0000492');
-  const [upiId, setUpiId] = useState('9822154321@paytm');
-
-  const [selectedPlan, setSelectedPlan] = useState<'Silver' | 'Gold' | 'Premium'>('Gold');
+  const [selectedPlan, setSelectedPlan] = useState<'Without Insurance' | 'With Insurance'>('With Insurance');
 
   const [isPaying, setIsPaying] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+
+  // Dynamic calculations for plans & AutoPay
+  const annualAmount = selectedPlan === 'With Insurance' ? 10000 : 5000;
+  const monthlyAmountStr = (annualAmount / 12).toFixed(2);
+  const totalPayable = annualAmount;
 
   // Total steps for progress bar (Step 1 to 10 correspond to step index 2 to 11)
   const isWizStep = step >= 2 && step <= 11;
@@ -83,6 +85,27 @@ export const ContractorOnboardingPage: React.FC = () => {
   const progressPercent = (wizCurrentStep / 10) * 100;
 
   const handleNext = () => {
+    // Step 5 Validation (step === 6 in wizard state)
+    if (step === 6) {
+      if (!workType) {
+        showToast('Please select a primary Work Type.');
+        return;
+      }
+      if (!experience) {
+        showToast('Please select your Work Experience.');
+        return;
+      }
+      const validRate = activeRates.find((r) => r.id === selectedStandardRateId);
+      if (!validRate) {
+        showToast('Please select a valid admin-approved Standard Rate.');
+        return;
+      }
+      if (!serviceArea.trim()) {
+        showToast('Please enter your Service Coverage Area.');
+        return;
+      }
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setStep((prev) => Math.min(prev + 1, 11));
   };
@@ -92,15 +115,17 @@ export const ContractorOnboardingPage: React.FC = () => {
   };
 
   const handleFinishOnboarding = () => {
+    const selectedRate = activeRates.find((r) => r.id === selectedStandardRateId);
+    updateContractorProfile({
+      name: fullName,
+      workType,
+      standardRateId: selectedStandardRateId,
+      pricePerSqFtMin: selectedRate ? selectedRate.minRate : 40,
+      pricePerSqFtMax: selectedRate ? selectedRate.maxRate : 65,
+    });
     setRole('contractor');
     showToast('KYC Verification submitted! Welcome to Contractor Dashboard.');
     navigate('/contractor');
-  };
-
-  const toggleCategory = (cat: string) => {
-    setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    );
   };
 
   const triggerSelfieCapture = () => {
@@ -722,74 +747,63 @@ export const ContractorOnboardingPage: React.FC = () => {
               className="space-y-5 pt-2"
             >
               <div className="space-y-1">
-                <h1 className="text-xl font-black text-slate-900 tracking-tight">{t.bizTitle}</h1>
-                <p className="text-xs text-slate-500">{t.bizSubtitle}</p>
+                <h1 className="text-xl font-black text-slate-900 tracking-tight">Business & Work Details</h1>
+                <p className="text-xs text-slate-500">Select your primary masonry work categories and rates</p>
               </div>
 
-              {/* Work Category Selectors */}
-              <div className="space-y-2">
+              {/* Work Type Select Dropdown */}
+              <div className="space-y-1.5">
                 <label className="block text-xs font-black text-slate-800 uppercase tracking-wider">
-                  {t.selectCategories}
+                  SELECT WORK TYPE
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { key: 'Tiles', name: t.tiles, icon: '🧱' },
-                    { key: 'Granite', name: t.granite, icon: '🪨' },
-                    { key: 'Marble', name: t.marble, icon: '✨' },
-                    { key: 'Builder', name: t.builder, icon: '🏗️' },
-                    { key: 'Engineer', name: t.engineer, icon: '📐' },
-                    { key: 'Painter', name: t.painter, icon: '🎨' },
-                    { key: 'Electrician', name: t.electrician, icon: '⚡' },
-                    { key: 'Civil Contractor', name: t.civilContractor, icon: '🛠️' },
-                  ].map((cat) => {
-                    const isSelected = selectedCategories.includes(cat.key);
-                    return (
-                      <motion.div
-                        key={cat.key}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() => toggleCategory(cat.key)}
-                        className={`p-3 rounded-xl border-2 flex items-center justify-between cursor-pointer transition-all ${
-                          isSelected
-                            ? 'border-blue-600 bg-blue-50 text-blue-900 font-extrabold shadow-sm'
-                            : 'border-slate-200 bg-white text-slate-700 font-semibold hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="text-lg">{cat.icon}</span>
-                          <span className="text-xs">{cat.name}</span>
-                        </div>
-                        {isSelected && <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />}
-                      </motion.div>
-                    );
-                  })}
-                </div>
+                <select
+                  value={workType}
+                  onChange={(e) => setWorkType(e.target.value)}
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600 shadow-xs"
+                >
+                  <option value="Tiles job contract">Tiles job contract</option>
+                  <option value="Tiles job Marble">Tiles job Marble</option>
+                  <option value="Tiles job Grantite">Tiles job Grantite</option>
+                </select>
               </div>
 
-              {/* Experience & Price Range */}
+              {/* Experience & Admin-Controlled Standard Rate */}
               <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">{t.experience}</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Work Experience (Years)</label>
                   <select
                     value={experience}
                     onChange={(e) => setExperience(e.target.value)}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none"
                   >
-                    <option value="1-3 Years">1 - 3 Years (शुरुआती)</option>
-                    <option value="3-5 Years">3 - 5 Years (अनुभवी)</option>
-                    <option value="5-10 Years">5 - 10 Years (मास्टर कारिगर)</option>
+                    <option value="1 - 3 Years">1 - 3 Years (शुरुआती)</option>
+                    <option value="3 - 5 Years">3 - 5 Years (अनुभवी)</option>
+                    <option value="5 - 10 Years">5 - 10 Years (मास्टर कारिगर)</option>
                     <option value="10+ Years">10+ Years (वरिष्ठ ठेकेदार)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">{t.priceRange}</label>
-                  <input
-                    type="text"
-                    value={priceRange}
-                    onChange={(e) => setPriceRange(e.target.value)}
-                    placeholder="e.g. ₹40 - ₹65 / sq.ft"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none"
-                  />
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Standard Rate (₹ / sq.ft.)
+                  </label>
+                  <select
+                    value={selectedStandardRateId}
+                    onChange={(e) => setSelectedStandardRateId(e.target.value)}
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none"
+                  >
+                    {activeRates.length > 0 ? (
+                      activeRates.map((rate) => (
+                        <option key={rate.id} value={rate.id}>
+                          ₹{rate.minRate} - ₹{rate.maxRate} / {rate.unit}
+                        </option>
+                      ))
+                    ) : (
+                      <option value="" disabled>
+                        No active standard rates available
+                      </option>
+                    )}
+                  </select>
                 </div>
 
                 <div>
@@ -799,7 +813,7 @@ export const ContractorOnboardingPage: React.FC = () => {
                     value={serviceArea}
                     onChange={(e) => setServiceArea(e.target.value)}
                     placeholder="e.g. Wardha City & 25km Radius"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none"
                   />
                 </div>
               </div>
@@ -909,33 +923,6 @@ export const ContractorOnboardingPage: React.FC = () => {
                     <Upload className="w-5 h-5 text-slate-400 shrink-0" />
                   )}
                 </div>
-
-                {/* Upload GST Certificate Optional */}
-                <div
-                  onClick={() => setGstUploaded(!gstUploaded)}
-                  className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between ${
-                    gstUploaded
-                      ? 'border-blue-600 bg-blue-50/70'
-                      : 'border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center font-bold">
-                      <FileCheck className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-extrabold text-slate-900">{t.uploadGst}</h4>
-                      <p className="text-[11px] text-slate-500 font-medium">
-                        {gstUploaded ? 'gst_certificate.pdf' : t.tapToUpload}
-                      </p>
-                    </div>
-                  </div>
-                  {gstUploaded ? (
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
-                  ) : (
-                    <Upload className="w-5 h-5 text-slate-400 shrink-0" />
-                  )}
-                </div>
               </div>
 
               <button
@@ -948,7 +935,7 @@ export const ContractorOnboardingPage: React.FC = () => {
             </motion.div>
           )}
 
-          {/* ================= SCREEN 9: BANK DETAILS ================= */}
+          {/* ================= SCREEN 8: SELECT MEMBERSHIP PLAN ================= */}
           {step === 8 && (
             <motion.div
               key="step-8"
@@ -958,69 +945,115 @@ export const ContractorOnboardingPage: React.FC = () => {
               className="space-y-5 pt-2"
             >
               <div className="space-y-1">
-                <h1 className="text-xl font-black text-slate-900 tracking-tight">{t.bankTitle}</h1>
-                <p className="text-xs text-slate-500">{t.bankSubtitle}</p>
+                <h1 className="text-xl font-black text-slate-900 tracking-tight">Select Membership Plan</h1>
+                <p className="text-xs text-slate-500">Choose a membership level to unlock leads & badge</p>
               </div>
 
-              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">{t.accountHolder}</label>
-                  <input
-                    type="text"
-                    value={accountHolder}
-                    onChange={(e) => setAccountHolder(e.target.value)}
-                    placeholder="e.g. Ramesh Sharma"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">{t.accountNumber}</label>
-                  <input
-                    type="text"
-                    value={accountNumber}
-                    onChange={(e) => setAccountNumber(e.target.value)}
-                    placeholder="38491029384"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">{t.ifscCode}</label>
-                    <input
-                      type="text"
-                      value={ifscCode}
-                      onChange={(e) => setIfscCode(e.target.value.toUpperCase())}
-                      placeholder="SBIN0000492"
-                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none uppercase"
-                    />
+              <div className="space-y-3">
+                {/* Plan 1 — Without Insurance */}
+                <motion.div
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setSelectedPlan('Without Insurance')}
+                  className={`p-4 rounded-2xl border-2 cursor-pointer transition-all relative ${
+                    selectedPlan === 'Without Insurance'
+                      ? 'border-blue-600 bg-blue-50/70 shadow-md ring-2 ring-blue-600/20'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-base font-black text-slate-900">Without Insurance</h3>
+                      <p className="text-xs text-slate-500 font-medium">Basic Membership Without Insurance</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="text-lg font-black text-slate-900">₹5,000</span>
+                      <span className="text-[10px] text-slate-500 font-bold block">/ year</span>
+                    </div>
                   </div>
+                  <ul className="mt-3 pt-3 border-t border-slate-200/80 text-xs text-slate-700 space-y-1.5 font-medium">
+                    <li className="flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <span>WTGCA Verified Membership</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <span>Customer Lead Access</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <span>Standard Membership Benefits</span>
+                    </li>
+                  </ul>
+                  {selectedPlan === 'Without Insurance' && (
+                    <div className="absolute top-3 right-3 text-blue-600">
+                      <CheckCircle2 className="w-5 h-5 fill-blue-600 text-white" />
+                    </div>
+                  )}
+                </motion.div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">{t.upiId}</label>
-                    <input
-                      type="text"
-                      value={upiId}
-                      onChange={(e) => setUpiId(e.target.value)}
-                      placeholder="9822154321@paytm"
-                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none"
-                    />
+                {/* Plan 2 — With Insurance (Recommended) */}
+                <motion.div
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setSelectedPlan('With Insurance')}
+                  className={`p-4 rounded-2xl border-2 cursor-pointer transition-all relative ${
+                    selectedPlan === 'With Insurance'
+                      ? 'border-amber-500 bg-amber-50/70 shadow-lg ring-2 ring-amber-500/30'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
+                  }`}
+                >
+                  <div className="absolute -top-3 right-4 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow">
+                    RECOMMENDED
                   </div>
-                </div>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-base font-black text-slate-900 flex items-center gap-1.5">
+                        With Insurance
+                        <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
+                      </h3>
+                      <p className="text-xs text-amber-950 font-bold">Membership With Insurance Coverage</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="text-lg font-black text-slate-900">₹10,000</span>
+                      <span className="text-[10px] text-slate-500 font-bold block">/ year</span>
+                    </div>
+                  </div>
+                  <ul className="mt-3 pt-3 border-t border-amber-200/80 text-xs text-slate-800 space-y-1.5 font-medium">
+                    <li className="flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span>WTGCA Verified Membership</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span>Customer Lead Access</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="font-bold text-amber-900">Insurance Coverage</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span>Premium Membership Benefits</span>
+                    </li>
+                  </ul>
+                  {selectedPlan === 'With Insurance' && (
+                    <div className="absolute top-3 right-3 text-amber-600">
+                      <CheckCircle2 className="w-5 h-5 fill-amber-500 text-slate-950" />
+                    </div>
+                  )}
+                </motion.div>
               </div>
 
               <button
                 onClick={handleNext}
-                className="w-full py-4 rounded-2xl bg-blue-600 text-white font-extrabold text-base shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 hover:bg-blue-700 transition-all"
+                className="w-full py-4 rounded-2xl bg-blue-600 text-white font-extrabold text-base shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 hover:bg-blue-700 active:scale-98 transition-all"
               >
-                <span>{t.continue}</span>
+                <span>Proceed to Payment</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </motion.div>
           )}
 
-          {/* ================= SCREEN 10: MEMBERSHIP PLAN ================= */}
+          {/* ================= SCREEN 9: SET UP AUTOPAY ================= */}
           {step === 9 && (
             <motion.div
               key="step-9"
@@ -1030,101 +1063,86 @@ export const ContractorOnboardingPage: React.FC = () => {
               className="space-y-5 pt-2"
             >
               <div className="space-y-1">
-                <h1 className="text-xl font-black text-slate-900 tracking-tight">{t.planTitle}</h1>
-                <p className="text-xs text-slate-500">{t.planSubtitle}</p>
+                <h1 className="text-xl font-black text-slate-900 tracking-tight">Set Up AutoPay</h1>
+                <p className="text-xs text-slate-500">
+                  Your annual membership fee will be collected through monthly AutoPay installments.
+                </p>
               </div>
 
-              <div className="space-y-3">
-                {/* Silver Card */}
-                <div
-                  onClick={() => setSelectedPlan('Silver')}
-                  className={`p-4 rounded-2xl border-2 cursor-pointer transition-all relative ${
-                    selectedPlan === 'Silver'
-                      ? 'border-blue-600 bg-blue-50/70 shadow-md ring-2 ring-blue-600/20'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-base font-black text-slate-900">{t.silverPlan}</h3>
-                      <p className="text-xs text-slate-500 font-medium">Basic Verification & Leads</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-lg font-black text-slate-900">₹999</span>
-                      <span className="text-[10px] text-slate-500 font-bold block">{t.perYear}</span>
-                    </div>
-                  </div>
-                  <ul className="mt-3 pt-3 border-t border-slate-200/80 text-xs text-slate-700 space-y-1 font-medium">
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-blue-600" /> Basic Directory Listing</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-blue-600" /> 15 Monthly Customer Leads</li>
-                  </ul>
+              {/* Monthly AutoPay Display Card */}
+              <div className="bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-5 rounded-2xl shadow-xl text-center space-y-2 border border-blue-500/30">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[10px] font-black uppercase tracking-wider border border-blue-400/30">
+                  <Clock className="w-3.5 h-3.5 text-blue-400" />
+                  Monthly AutoPay Installment
                 </div>
 
-                {/* Gold Card (Recommended) */}
-                <div
-                  onClick={() => setSelectedPlan('Gold')}
-                  className={`p-4 rounded-2xl border-2 cursor-pointer transition-all relative ${
-                    selectedPlan === 'Gold'
-                      ? 'border-amber-500 bg-amber-50/70 shadow-lg ring-2 ring-amber-500/30'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
-                  }`}
-                >
-                  <div className="absolute -top-3 right-4 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow">
-                    {t.popularBadge}
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-base font-black text-slate-900 flex items-center gap-1.5">
-                        {t.goldPlan}
-                        <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
-                      </h3>
-                      <p className="text-xs text-amber-950 font-bold">Priority Lead Access + Gold QR Badge</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-lg font-black text-slate-900">₹2,499</span>
-                      <span className="text-[10px] text-slate-500 font-bold block">{t.perYear}</span>
-                    </div>
-                  </div>
-                  <ul className="mt-3 pt-3 border-t border-amber-200/80 text-xs text-slate-800 space-y-1 font-medium">
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-600" /> Priority Leads Notification</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-600" /> WTGCA Gold Verified Seal</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-600" /> Unlimited Customer Calls</li>
-                  </ul>
+                <div className="pt-1">
+                  <span className="text-3xl font-black tracking-tight text-white font-mono">
+                    ₹{monthlyAmountStr}
+                  </span>
+                  <span className="text-xs font-bold text-blue-200 block">per month</span>
                 </div>
 
-                {/* Premium Card */}
-                <div
-                  onClick={() => setSelectedPlan('Premium')}
-                  className={`p-4 rounded-2xl border-2 cursor-pointer transition-all relative ${
-                    selectedPlan === 'Premium'
-                      ? 'border-indigo-600 bg-indigo-50/70 shadow-md ring-2 ring-indigo-600/20'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-base font-black text-slate-900">{t.premiumPlan}</h3>
-                      <p className="text-xs text-slate-500 font-medium">Top Banner Listing & VIP Support</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-lg font-black text-slate-900">₹4,999</span>
-                      <span className="text-[10px] text-slate-500 font-bold block">{t.perYear}</span>
-                    </div>
-                  </div>
+                <p className="text-xs text-blue-100/90 font-medium leading-relaxed max-w-xs mx-auto pt-1 border-t border-blue-800/80">
+                  Your membership fee of <strong className="text-white font-extrabold">₹{annualAmount.toLocaleString('en-IN')}/year</strong> will be collected through monthly AutoPay installments of <strong className="text-amber-300 font-black">₹{monthlyAmountStr}</strong>.
+                </p>
+              </div>
+
+              {/* AutoPay Summary Breakdown Card */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between pb-2.5 border-b border-slate-200">
+                  <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Selected Plan</span>
+                  <span className="text-xs font-black text-slate-900 flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-slate-200 shadow-xs">
+                    {selectedPlan === 'With Insurance' && <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />}
+                    {selectedPlan}
+                  </span>
                 </div>
+
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600">
+                  <span>Insurance Status</span>
+                  <span className={`font-extrabold ${selectedPlan === 'With Insurance' ? 'text-emerald-700' : 'text-slate-700'}`}>
+                    {selectedPlan === 'With Insurance' ? 'Included (Covered)' : 'Not Included'}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600">
+                  <span>Annual Fee</span>
+                  <span className="font-bold text-slate-900">₹{annualAmount.toLocaleString('en-IN')}</span>
+                </div>
+
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600">
+                  <span>Monthly AutoPay</span>
+                  <span className="font-extrabold text-blue-600">₹{monthlyAmountStr}/month</span>
+                </div>
+
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600">
+                  <span>Billing Cycle</span>
+                  <span className="font-bold text-slate-900">Monthly × 12</span>
+                </div>
+
+                <div className="flex items-center justify-between text-sm font-black text-slate-900 pt-2.5 border-t border-slate-200">
+                  <span>Total</span>
+                  <span className="text-blue-700 font-mono">₹{annualAmount.toLocaleString('en-IN')}/year</span>
+                </div>
+              </div>
+
+              {/* Trust Badge */}
+              <div className="bg-blue-50/80 p-3 rounded-xl border border-blue-200 text-xs text-blue-900 font-semibold flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0" />
+                <span>Secured e-NACH / UPI AutoPay authorization via Razorpay Banking</span>
               </div>
 
               <button
                 onClick={handleNext}
-                className="w-full py-4 rounded-2xl bg-blue-600 text-white font-extrabold text-base shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 hover:bg-blue-700 transition-all"
+                className="w-full py-4 rounded-2xl bg-blue-600 text-white font-extrabold text-base shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 hover:bg-blue-700 active:scale-98 transition-all"
               >
-                <span>{t.proceedToPayment}</span>
+                <span>Confirm & Set Up AutoPay</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </motion.div>
           )}
 
-          {/* ================= SCREEN 11: PAYMENT CHECKOUT ================= */}
+          {/* ================= SCREEN 10: PAYMENT CHECKOUT ================= */}
           {step === 10 && (
             <motion.div
               key="step-10"
@@ -1154,19 +1172,19 @@ export const ContractorOnboardingPage: React.FC = () => {
                   <div className="flex justify-between text-slate-300 font-medium">
                     <span>{t.membershipFee}</span>
                     <span className="font-bold text-white">
-                      ₹{selectedPlan === 'Silver' ? '999' : selectedPlan === 'Gold' ? '2,499' : '4,999'}
+                      ₹{annualAmount.toLocaleString('en-IN')}
                     </span>
                   </div>
                   <div className="flex justify-between text-slate-300 font-medium">
-                    <span>{t.gstAmount}</span>
-                    <span className="font-bold text-white">
-                      ₹{selectedPlan === 'Silver' ? '180' : selectedPlan === 'Gold' ? '450' : '900'}
+                    <span>Monthly AutoPay Installment</span>
+                    <span className="font-bold text-blue-300">
+                      ₹{monthlyAmountStr}/month
                     </span>
                   </div>
                   <div className="flex justify-between text-sm font-black text-amber-300 pt-2 border-t border-slate-800">
                     <span>{t.totalPayable}</span>
-                    <span className="text-base">
-                      ₹{selectedPlan === 'Silver' ? '1,179' : selectedPlan === 'Gold' ? '2,949' : '5,899'}
+                    <span className="text-base font-mono">
+                      ₹{totalPayable.toLocaleString('en-IN')}
                     </span>
                   </div>
                 </div>
@@ -1207,8 +1225,7 @@ export const ContractorOnboardingPage: React.FC = () => {
                 ) : (
                   <>
                     <span>
-                      {t.payNow} (₹
-                      {selectedPlan === 'Silver' ? '1,179' : selectedPlan === 'Gold' ? '2,949' : '5,899'})
+                      {t.payNow} (₹{totalPayable.toLocaleString('en-IN')})
                     </span>
                     <ArrowRight className="w-5 h-5" />
                   </>
@@ -1217,7 +1234,7 @@ export const ContractorOnboardingPage: React.FC = () => {
             </motion.div>
           )}
 
-          {/* ================= SCREEN 12: KYC SUCCESS ================= */}
+          {/* ================= SCREEN 11: KYC SUCCESS ================= */}
           {step === 11 && (
             <motion.div
               key="step-11"
