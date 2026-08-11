@@ -21,7 +21,7 @@ export const DigitalMembershipCard: React.FC<DigitalMembershipCardProps> = ({ co
     e.stopPropagation();
     if (navigator.share) {
       navigator.share({
-        title: `${contractor.businessName} - WTGCA Verified`,
+        title: `${contractor.name} - WTGCA Verified`,
         text: `Official WTGCA card for ${contractor.name}`,
         url: window.location.href,
       }).catch(() => {});
@@ -68,7 +68,7 @@ export const DigitalMembershipCard: React.FC<DigitalMembershipCardProps> = ({ co
               />
               <div className="space-y-0.5 min-w-0">
                 <h3 className="text-xs font-bold text-slate-900 truncate">{contractor.name}</h3>
-                <p className="text-[10px] text-slate-500 truncate">{contractor.businessName}</p>
+                <p className="text-[10px] text-slate-500 truncate">{contractor.city} • {contractor.experienceYears} Yrs Exp</p>
                 <span className="text-[9px] font-medium text-blue-600 block">ID: {contractor.associationId}</span>
               </div>
             </div>

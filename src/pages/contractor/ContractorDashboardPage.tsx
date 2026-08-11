@@ -51,7 +51,7 @@ export const ContractorDashboardPage: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium truncate max-w-[180px]">
-              {contractor.businessName}
+              {contractor.city} • {contractor.experienceYears} Yrs Exp
             </p>
           </div>
         </div>

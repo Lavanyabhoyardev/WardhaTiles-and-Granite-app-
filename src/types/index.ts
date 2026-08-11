@@ -1,4 +1,4 @@
-export type BadgeTier = 'Gold' | 'Silver' | 'Bronze';
+export type BadgeTier = 'With Insurance' | 'Without Insurance' | 'Gold' | 'Silver' | 'Bronze';
 
 export type LeadStatus = 'pending' | 'quoted' | 'accepted' | 'declined';
 
@@ -136,7 +136,7 @@ export interface SubscriptionMembership {
   id: string;
   contractorId: string;
   contractorName: string;
-  membershipType: 'Gold Premier' | 'Silver Verified' | 'Bronze Standard';
+  membershipType: 'With Insurance' | 'Without Insurance' | 'Gold Premier' | 'Silver Verified' | 'Bronze Standard';
   purchaseDate: string;
   expiryDate: string;
   paymentStatus: 'Paid' | 'Pending' | 'Failed' | 'Refunded';

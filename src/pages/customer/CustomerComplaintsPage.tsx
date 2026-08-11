@@ -246,13 +246,13 @@ export const CustomerComplaintsPage: React.FC = () => {
             >
               <option value="">-- Choose Wardha Contractor --</option>
               {contractors.map((c) => (
-                <option key={c.id} value={c.businessName}>
-                  {c.businessName} ({c.name})
+                <option key={c.id} value={c.name}>
+                  {c.name} ({c.city})
                 </option>
               ))}
-              <option value="Om Shiva Tile & Elevation Works">Om Shiva Tile & Elevation Works</option>
-              <option value="Kalmegh Marble Polishers">Kalmegh Marble Polishers</option>
-              <option value="Wardha Royal Granite">Wardha Royal Granite</option>
+              <option value="Pravin Wankhede">Pravin Wankhede</option>
+              <option value="Manoj & Vijay Kalmegh">Manoj & Vijay Kalmegh</option>
+              <option value="Rajesh Vishwakarma">Rajesh Vishwakarma</option>
               <option value="Other / Unregistered Mason">Other Contractor / Vendor</option>
             </select>
           </div>

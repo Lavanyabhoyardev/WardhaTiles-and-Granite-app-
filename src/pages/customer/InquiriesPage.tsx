@@ -56,7 +56,7 @@ export const InquiriesPage: React.FC = () => {
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                         Request ID #{lead.id} • Sent on {lead.date}
                       </span>
-                      <h3 className="text-base font-black text-slate-900">{contractor.businessName}</h3>
+                      <h3 className="text-base font-black text-slate-900">{contractor.name}</h3>
                     </div>
                     <div>
                       {lead.status === 'pending' && (
@@ -160,7 +160,7 @@ export const InquiriesPage: React.FC = () => {
                   />
                   <div className="space-y-1 min-w-0 flex-1">
                     <h3 className="text-sm font-black text-slate-900 truncate">{proj.title}</h3>
-                    <p className="text-xs text-slate-600 font-medium truncate">Contractor: {contractor.businessName}</p>
+                    <p className="text-xs text-slate-600 font-medium truncate">Contractor: {contractor.name}</p>
                     <div className="flex items-center gap-3 text-[11px] text-slate-500 font-semibold pt-0.5">
                       <span>{proj.location}</span>
                       <span>•</span>

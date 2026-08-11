@@ -85,7 +85,7 @@ export const GiveReviewPage: React.FC = () => {
     addReview({
       contractorId: contractor.id,
       contractorPhoto: contractor.photo,
-      contractorName: contractor.businessName,
+      contractorName: contractor.name,
       projectId: targetProjectId,
       projectName: targetProjectName,
       completedDate: targetCompletionDate,
@@ -150,7 +150,7 @@ export const GiveReviewPage: React.FC = () => {
                   className="w-10 h-10 rounded-xl object-cover ring-1 ring-slate-300"
                 />
                 <div>
-                  <h4 className="font-bold text-slate-900">{contractor.businessName}</h4>
+                  <h4 className="font-bold text-slate-900">{contractor.name}</h4>
                   <p className="text-[10px] text-slate-500">{targetProjectName}</p>
                 </div>
               </div>
@@ -213,8 +213,8 @@ export const GiveReviewPage: React.FC = () => {
                     <ShieldCheck className="w-3 h-3 text-amber-400" />
                     Verified Mason
                   </div>
-                  <h3 className="text-base font-black truncate">{contractor.businessName}</h3>
-                  <p className="text-[11px] text-slate-300 font-medium truncate">{contractor.name}</p>
+                  <h3 className="text-base font-black truncate">{contractor.name}</h3>
+                  <p className="text-[11px] text-slate-300 font-medium truncate">WTGCA ID: {contractor.associationId}</p>
                 </div>
               </div>
 

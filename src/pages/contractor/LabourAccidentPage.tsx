@@ -74,7 +74,7 @@ export const LabourAccidentPage: React.FC = () => {
       workerName,
       workerId,
       contractorId: activeContractor.id,
-      contractorName: `${activeContractor.name} (${activeContractor.businessName})`,
+      contractorName: activeContractor.name,
       projectName,
       siteLocation,
       date,

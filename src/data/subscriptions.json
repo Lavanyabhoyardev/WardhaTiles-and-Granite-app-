@@ -1,47 +1,29 @@
 [
   {
-    "id": "plan-bronze",
-    "name": "Standard WTGCA Member",
-    "tier": "Bronze",
-    "pricePerYear": 0,
+    "id": "plan-without-insurance",
+    "name": "Without Insurance",
+    "tier": "Without Insurance",
+    "pricePerYear": 5000,
+    "description": "Basic Membership Without Insurance",
     "features": [
-      "Official WTGCA Directory Listing",
-      "Basic Business Profile",
-      "Up to 5 Portfolio Project Uploads",
-      "Direct Customer Phone Calls",
-      "Standard Verification Badge"
+      "WTGCA Verified Membership",
+      "Customer Lead Access",
+      "Standard Membership Benefits"
     ],
     "isPopular": false
   },
   {
-    "id": "plan-silver",
-    "name": "Verified Silver Pro",
-    "tier": "Silver",
-    "pricePerYear": 1499,
+    "id": "plan-with-insurance",
+    "name": "With Insurance",
+    "tier": "With Insurance",
+    "pricePerYear": 10000,
+    "description": "Membership With Insurance Coverage",
     "features": [
-      "Top Priority Directory Placement",
-      "Official Silver Verified Association Seal",
-      "Unlimited Portfolio & Video Gallery",
-      "Direct Customer Instant Quote Leads",
-      "WTGCA Digital QR Membership Card (HD Download)",
-      "Dedicated Whatsapp Inquiry Alert System"
+      "WTGCA Verified Membership",
+      "Customer Lead Access",
+      "Insurance Coverage",
+      "Premium Membership Benefits"
     ],
     "isPopular": true
-  },
-  {
-    "id": "plan-gold",
-    "name": "Gold Master Contractor",
-    "tier": "Gold",
-    "pricePerYear": 2999,
-    "features": [
-      "Featured #1 Homepage Banner Placement",
-      "Gold Master Contractor Official Association Badge",
-      "Exclusive Commercial Project Bidding Portal",
-      "WTGCA Official Physical Smart NFC ID Card",
-      "0% Commission Lead Guarantee",
-      "Priority Legal & Trade Dispute Assistance",
-      "Annual Wardha Contractor Summit VIP Passes"
-    ],
-    "isPopular": false
   }
 ]

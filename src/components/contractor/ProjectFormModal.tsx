@@ -31,7 +31,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({ isOpen, onCl
 
     addProject({
       contractorId: activeContractorId,
-      contractorName: activeContractor?.businessName || 'Wardha Stoneworks',
+      contractorName: activeContractor?.name || 'Wardha Contractor',
       title,
       description,
       category,

@@ -57,7 +57,7 @@ export const ContractorOnboardingPage: React.FC = () => {
   const [isCapturingSelfie, setIsCapturingSelfie] = useState(false);
   const [selfieCaptured, setSelfieCaptured] = useState(false);
 
-  const [workType, setWorkType] = useState<string>('Tiles job contract');
+  const [workType, setWorkType] = useState<string>('Tiles Job Contractor');
   const [experience, setExperience] = useState('5 - 10 Years');
   const [selectedStandardRateId, setSelectedStandardRateId] = useState<string>('rate-1');
   const [serviceArea, setServiceArea] = useState('Wardha City & 25km Radius');
@@ -474,23 +474,11 @@ export const ContractorOnboardingPage: React.FC = () => {
                     <input
                       type="text"
                       value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        setBusinessName(e.target.value);
+                      }}
                       placeholder="e.g. Ramesh Sharma"
-                      className="w-full bg-transparent font-bold text-sm text-slate-900 focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                {/* Business Name */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">{t.businessName}</label>
-                  <div className="flex items-center bg-white border border-slate-300 rounded-xl px-3 py-2.5">
-                    <Building2 className="w-4 h-4 text-slate-400 mr-2" />
-                    <input
-                      type="text"
-                      value={businessName}
-                      onChange={(e) => setBusinessName(e.target.value)}
-                      placeholder="e.g. Sharma Tiles & Granite Works"
                       className="w-full bg-transparent font-bold text-sm text-slate-900 focus:outline-none"
                     />
                   </div>
@@ -761,9 +749,9 @@ export const ContractorOnboardingPage: React.FC = () => {
                   onChange={(e) => setWorkType(e.target.value)}
                   className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600 shadow-xs"
                 >
-                  <option value="Tiles job contract">Tiles job contract</option>
-                  <option value="Tiles job Marble">Tiles job Marble</option>
-                  <option value="Tiles job Grantite">Tiles job Grantite</option>
+                  <option value="Tiles Job Contractor">Tiles Job Contractor</option>
+                  <option value="Marble Job Contractor">Marble Job Contractor</option>
+                  <option value="Granite Job Contractor">Granite Job Contractor</option>
                 </select>
               </div>
 
@@ -843,32 +831,6 @@ export const ContractorOnboardingPage: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                {/* Upload Shop Photo */}
-                <div
-                  onClick={() => setShopPhotoUploaded(!shopPhotoUploaded)}
-                  className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between ${
-                    shopPhotoUploaded
-                      ? 'border-blue-600 bg-blue-50/70'
-                      : 'border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
-                      <Building2 className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-extrabold text-slate-900">{t.uploadShopPhoto}</h4>
-                      <p className="text-[11px] text-slate-500 font-medium">
-                        {shopPhotoUploaded ? 'shop_front_wardha.jpg' : t.tapToUpload}
-                      </p>
-                    </div>
-                  </div>
-                  {shopPhotoUploaded ? (
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
-                  ) : (
-                    <Upload className="w-5 h-5 text-slate-400 shrink-0" />
-                  )}
-                </div>
 
                 {/* Upload Work Photos */}
                 <div

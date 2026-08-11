@@ -39,7 +39,7 @@ export const ContractorCard: React.FC<ContractorCardProps> = ({ contractor }) =>
 
         {/* Name & City on Image Bottom */}
         <div className="absolute bottom-2 left-3 right-3 text-white">
-          <h3 className="text-xs font-black truncate leading-tight">{contractor.businessName}</h3>
+          <h3 className="text-xs font-black truncate leading-tight">{contractor.name}</h3>
           <p className="text-[10px] text-slate-300 font-medium truncate flex items-center gap-1">
             <MapPin className="w-2.5 h-2.5 text-blue-400" />
             {contractor.city} • {contractor.experienceYears} Yrs Exp
@@ -50,8 +50,8 @@ export const ContractorCard: React.FC<ContractorCardProps> = ({ contractor }) =>
       {/* Middle Specs */}
       <div className="p-2.5 flex items-center justify-between text-xs bg-slate-50 border-y border-slate-100 font-semibold">
         <div className="space-y-0.5">
-          <span className="text-[9px] text-slate-400 font-bold uppercase block">Owner</span>
-          <span className="text-slate-800 text-[11px] font-bold truncate block max-w-[120px]">{contractor.name}</span>
+          <span className="text-[9px] text-slate-400 font-bold uppercase block">WTGCA ID</span>
+          <span className="text-slate-800 text-[11px] font-bold truncate block max-w-[120px]">{contractor.associationId}</span>
         </div>
 
         <div className="text-right space-y-0.5">

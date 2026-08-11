@@ -73,7 +73,7 @@ export const ChatDetailPage: React.FC = () => {
             <h3 className="text-xs font-bold text-slate-900 truncate">{contractor.name}</h3>
             <p className="text-[9px] text-emerald-600 font-bold flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              {t.online} • {contractor.businessName}
+              {t.online} • {contractor.city}
             </p>
           </div>
         </div>

@@ -80,7 +80,7 @@ export const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
                 <span className="text-[11px] font-bold text-blue-200 tracking-wider uppercase">
                   WTGCA Direct Quotation Request
                 </span>
-                <h3 className="text-xl font-bold">{contractor.businessName}</h3>
+                <h3 className="text-xl font-bold">{contractor.name}</h3>
               </div>
             </div>
           </div>

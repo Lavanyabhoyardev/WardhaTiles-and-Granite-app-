@@ -496,7 +496,7 @@ export const AdminDashboardPage: React.FC = () => {
                                 Verified
                               </span>
                             </td>
-                            <td className="py-2.5 px-3 text-[#6B7280]">{c.badgeTier} Premier</td>
+                            <td className="py-2.5 px-3 text-[#6B7280]">{c.badgeTier}</td>
                             <td className="py-2.5 px-3">
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-medium ${
@@ -874,7 +874,7 @@ export const AdminDashboardPage: React.FC = () => {
                               Verified
                             </span>
                           </td>
-                          <td className="p-3 text-[#2563EB] font-medium">{c.badgeTier} Premier</td>
+                          <td className="p-3 text-[#2563EB] font-medium">{c.badgeTier}</td>
                           <td className="p-3">
                             <span
                               className={`px-2 py-0.5 rounded text-[10px] font-medium ${
@@ -1562,18 +1562,19 @@ export const AdminDashboardPage: React.FC = () => {
               {/* Membership Pricing Editor */}
               <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E5E7EB] shadow-sm space-y-3 text-xs">
                 <h3 className="font-bold text-[#111827] text-sm">Membership Tier Rates</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-3 bg-[#F8FAFC] border border-[#E5E7EB] rounded-xl space-y-1">
-                    <p className="font-bold text-[#2563EB]">Gold Tier</p>
-                    <p className="text-sm font-bold text-[#111827]">₹14,999 / yr</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 bg-[#F8FAFC] border border-[#E5E7EB] rounded-xl space-y-1">
+                    <p className="font-bold text-[#2563EB]">Without Insurance</p>
+                    <p className="text-base font-black text-[#111827]">₹5,000 / yr</p>
+                    <p className="text-[11px] text-[#6B7280]">Basic Membership Without Insurance</p>
                   </div>
-                  <div className="p-3 bg-[#F8FAFC] border border-[#E5E7EB] rounded-xl space-y-1">
-                    <p className="font-bold text-[#111827]">Silver Tier</p>
-                    <p className="text-sm font-bold text-[#111827]">₹8,999 / yr</p>
-                  </div>
-                  <div className="p-3 bg-[#F8FAFC] border border-[#E5E7EB] rounded-xl space-y-1">
-                    <p className="font-bold text-[#6B7280]">Bronze Tier</p>
-                    <p className="text-sm font-bold text-[#111827]">₹4,999 / yr</p>
+                  <div className="p-4 bg-amber-50/50 border border-amber-300 rounded-xl space-y-1 relative">
+                    <span className="absolute top-3 right-3 text-[9px] font-black uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">
+                      Recommended
+                    </span>
+                    <p className="font-bold text-amber-800">With Insurance</p>
+                    <p className="text-base font-black text-[#111827]">₹10,000 / yr</p>
+                    <p className="text-[11px] text-amber-950 font-medium">Membership With Insurance Coverage</p>
                   </div>
                 </div>
               </div>

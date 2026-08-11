@@ -37,7 +37,7 @@ export const ContractorDetailPage: React.FC = () => {
   };
 
   const handleComplaint = () => {
-    navigate('/customer/complaints', { state: { selectedContractor: contractor.businessName } });
+    navigate('/customer/complaints', { state: { selectedContractor: contractor.name } });
   };
 
   return (
@@ -47,7 +47,7 @@ export const ContractorDetailPage: React.FC = () => {
         <div className="relative h-36 bg-slate-900">
           <img
             src={contractor.coverImage}
-            alt={contractor.businessName}
+            alt={contractor.name}
             className="w-full h-full object-cover opacity-90"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
@@ -72,9 +72,9 @@ export const ContractorDetailPage: React.FC = () => {
                 <ShieldCheck className="w-3 h-3 text-amber-400" />
                 Verified {contractor.badgeTier}
               </span>
-              <h1 className="text-sm font-black truncate">{contractor.businessName}</h1>
+              <h1 className="text-sm font-black truncate">{contractor.name}</h1>
               <p className="text-[10px] text-slate-300 font-medium truncate">
-                {contractor.name} • {contractor.experienceYears} Yrs Exp • {contractor.city}
+                WTGCA ID: {contractor.associationId} • {contractor.experienceYears} Yrs Exp • {contractor.city}
               </p>
             </div>
           </div>

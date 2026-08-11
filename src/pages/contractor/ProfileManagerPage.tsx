@@ -76,28 +76,18 @@ export const ProfileManagerPage: React.FC = () => {
       </div>
 
       <form onSubmit={handleSubmit} className="glass-card rounded-3xl p-8 bg-white border border-slate-200 shadow-xl space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">Owner / Craftsman Name *</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">Registered Business Name *</label>
-            <input
-              type="text"
-              value={businessName}
-              onChange={(e) => setBusinessName(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              required
-            />
-          </div>
+        <div>
+          <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">Contractor Full Legal Name *</label>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setBusinessName(e.target.value);
+            }}
+            className="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            required
+          />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

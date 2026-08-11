@@ -21,7 +21,6 @@ export const DirectoryPage: React.FC = () => {
 
   const filteredContractors = contractors.filter((c) => {
     const matchesSearch =
-      c.businessName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.area.toLowerCase().includes(searchQuery.toLowerCase());
 

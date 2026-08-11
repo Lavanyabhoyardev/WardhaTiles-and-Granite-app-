@@ -122,7 +122,7 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [leads, setLeads] = useState<Lead[]>(leadsData as Lead[]);
   const [projects, setProjects] = useState<Project[]>(projectsData as Project[]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [activeSubscriptionTier, setActiveSubscriptionTier] = useState<BadgeTier>('Gold');
+  const [activeSubscriptionTier, setActiveSubscriptionTier] = useState<BadgeTier>('With Insurance');
 
   // Chat state
   const [conversations, setConversations] = useState<Conversation[]>(chatsData.conversations as Conversation[]);
@@ -212,7 +212,13 @@ export const RoleProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const updateContractorProfile = (updated: Partial<Contractor>) => {
     setContractors((prev) =>
-      prev.map((c) => (c.id === activeContractorId ? { ...c, ...updated } : c))
+      prev.map((c) => {
+        if (c.id === activeContractorId) {
+          const nextName = updated.name ?? c.name;
+          return { ...c, ...updated, businessName: nextName };
+        }
+        return c;
+      })
     );
     showToast('Contractor profile updated successfully!');
   };

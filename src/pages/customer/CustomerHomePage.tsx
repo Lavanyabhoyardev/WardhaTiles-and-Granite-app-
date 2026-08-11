@@ -14,7 +14,6 @@ export const CustomerHomePage: React.FC = () => {
   const filteredContractors = contractors.filter((c) => {
     const matchesCategory = selectedCategory ? c.specialties.includes(selectedCategory) : true;
     const matchesSearch =
-      c.businessName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.area.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
